@@ -28,6 +28,8 @@ Welcome to the Mojobot wiki!
    - Skip this step if main.py has been created by default as in the image then go to step 6
    - Otherwise Choose "New" > "Python File." 
    - Name your file `main.py`. 
+   - All files need to be compiled in this file circled in red in order to be uploaded to pico. If the main file is on a different location the uploading process fails. If the name is different from main the uploading process also fails.
+
 ![alt text](https://github.com/mjtroniks/Mojobot/blob/1be29c72ed4249aef5a97618f10fd25058bf16d4/Micropython/Images/upload%20to%20main.PNG)
 
 6. **Download the robot test files:**
