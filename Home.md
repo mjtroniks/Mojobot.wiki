@@ -33,8 +33,9 @@ Welcome to the Mojobot wiki!
 ![alt text](https://github.com/mjtroniks/Mojobot/blob/1be29c72ed4249aef5a97618f10fd25058bf16d4/Micropython/Images/upload%20to%20main.PNG)
 
 6. **Download the robot test files:**
-   - Open `main.py` and write your MicroPython code.
+   - Click on the Terminal TAB and paste the following line -> **## git clone https://github.com/mjtroniks/Mojobot.git**
    - Ensure all code is in the `main.py` file.
+![Download the test files](https://github.com/mjtroniks/Mojobot/assets/91319956/f1c94dc1-3e1f-4902-9397-72e5e96a690b)
 
 6. **Write MicroPython Code:**
    - Open `main.py` and write your MicroPython code.
