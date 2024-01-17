@@ -30,7 +30,7 @@ Welcome to the Mojobot wiki!
    - Name your file `main.py`. 
    - All files need to be compiled in this file circled in red in order to be uploaded to pico. If the main file is on a different location the uploading process fails. If the name is different from main the uploading process also fails.
 
-![alt text](https://github.com/mjtroniks/Mojobot/blob/1be29c72ed4249aef5a97618f10fd25058bf16d4/Micropython/Images/upload%20to%20main.PNG)
+![main file](https://github.com/mjtroniks/Mojobot/assets/91319956/1c5103db-09cc-4012-a6b8-8675319eb91a)
 
 6. **Download the robot test files:**
    - Click on the Terminal TAB and paste the following line -> **## git clone https://github.com/mjtroniks/Mojobot.git**
@@ -38,12 +38,18 @@ Welcome to the Mojobot wiki!
 ![Download the test files](https://github.com/mjtroniks/Mojobot/assets/91319956/f1c94dc1-3e1f-4902-9397-72e5e96a690b)
 
 6. **Write MicroPython Code:**
-   - Open `main.py` and write your MicroPython code.
+   - Open `main.py` circled in read and copy any of the examples into this file all Files can only be uploaded from this main file do not rename or relocate.
    - Ensure all code is in the `main.py` file.
 
+![Project ready](https://github.com/mjtroniks/Mojobot/assets/91319956/85d843e8-4d31-4729-9d46-dd2565ecf5e2)
+
 7. **Run MicroPython Code:**
+   - Click on the blue message on the top right hand corner to install the Pico libraries
    - Connect your Raspberry Pi Pico.
-   - Right-click in the editor and choose "Run..." to execute your MicroPython code.
+   - Right-click in the editor and choose **"Run Flash main.py"** to execute your MicroPython code.
+
+![Install pico libraries](https://github.com/mjtroniks/Mojobot/assets/91319956/6470e81c-3dc8-4451-a2bc-fb23eb9060ba)
+![installing message](https://github.com/mjtroniks/Mojobot/assets/91319956/172ed8a7-aa5f-4064-9fa6-5a172781ea14)
 
 8. **Additional Notes:**
    - **Main File Limitation:**
