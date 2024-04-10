@@ -24,11 +24,10 @@ Welcome to the Mojobot wiki!
      ![alt text](https://github.com/mjtroniks/Mojobot/blob/9e95f15281b2bd19a1c3d083b66447e7002e6c68/Micropython/Images/uPython.PNG)
  ![alt text](https://github.com/mjtroniks/Mojobot/blob/9e95f15281b2bd19a1c3d083b66447e7002e6c68/Micropython/Images/Enable%20Raspberry%20pico%20support.PNG)
 
-5. **Run MicroPython Code:**
+5. **Install raspberry libraries:**
    - Click on the blue message on the top right hand corner to install the Pico libraries
-   - Connect your Raspberry Pi Pico.
-   - Right-click in the editor and choose **"Run Flash main.py"** to execute your MicroPython code.
-
+   - The libraries installations progress should be displayed as in the image below
+ 
 ![Install pico libraries](https://github.com/mjtroniks/Mojobot/assets/91319956/6470e81c-3dc8-4451-a2bc-fb23eb9060ba)
 ![installing message](https://github.com/mjtroniks/Mojobot/assets/91319956/172ed8a7-aa5f-4064-9fa6-5a172781ea14)
 
@@ -49,11 +48,16 @@ Welcome to the Mojobot wiki!
 
 ![Project ready](https://github.com/mjtroniks/Mojobot/assets/91319956/85d843e8-4d31-4729-9d46-dd2565ecf5e2)
 
+8. **Run micropython code:** 
+
+   - Connect your Raspberry Pi Pico.
+   - Right-click anywhere in the editor and choose **"Run Flash main.py"** to execute your MicroPython code.
+   - Alternatively click on "Run" on the top bar menu and select "Run Flash"
+
+![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/eedfcdd0-d6bc-4df0-ac47-36a022f0c849)
 
 
-
-
-8. **Additional Notes:**
+9. **Additional Notes:**
    - **Main File Limitation:**
      - MicroPython programs for Raspberry Pi Pico must be named `main.py`. Ensure your main code is in a file named `main.py` for the bootloader to execute it on startup.
 
