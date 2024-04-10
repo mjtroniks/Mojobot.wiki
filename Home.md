@@ -29,6 +29,9 @@ Welcome to the Mojobot wiki!
    - Connect your Raspberry Pi Pico.
    - Right-click in the editor and choose **"Run Flash main.py"** to execute your MicroPython code.
 
+![Install pico libraries](https://github.com/mjtroniks/Mojobot/assets/91319956/6470e81c-3dc8-4451-a2bc-fb23eb9060ba)
+![installing message](https://github.com/mjtroniks/Mojobot/assets/91319956/172ed8a7-aa5f-4064-9fa6-5a172781ea14)
+
 6. **Create MicroPython File:**
    - Right-click on your project directory. In this example is called myproject
    - Skip this step if main.py has been created by default as in the image then go to step 6
@@ -48,8 +51,7 @@ Welcome to the Mojobot wiki!
 
 
 
-![Install pico libraries](https://github.com/mjtroniks/Mojobot/assets/91319956/6470e81c-3dc8-4451-a2bc-fb23eb9060ba)
-![installing message](https://github.com/mjtroniks/Mojobot/assets/91319956/172ed8a7-aa5f-4064-9fa6-5a172781ea14)
+
 
 8. **Additional Notes:**
    - **Main File Limitation:**
