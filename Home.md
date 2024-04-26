@@ -96,6 +96,7 @@ while True:
 
 ![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/eedfcdd0-d6bc-4df0-ac47-36a022f0c849)
 
+![Video](https://github.com/mjtroniks/Mojobot/blob/2eef14e22aa1134b8bbd42d04c5c1e859574fd26/MojobotPico/Micropython/Images/pico.mp4)
 
 9. **Additional Notes:**
    - **Main File Limitation:**
