@@ -2,7 +2,7 @@ Welcome to the Mojobot wiki!
 
 # Using PyCharm with Raspberry Pi Pico
 
-## Installation
+## Pycharm Installation
 
 1. **Install PyCharm Community Edition:**
    - Download and install Version 2022.3.1 (Community Edition) https://www.jetbrains.com/pycharm/download/other.html
@@ -26,7 +26,7 @@ Welcome to the Mojobot wiki!
      ![alt text](https://github.com/mjtroniks/Mojobot/blob/9e95f15281b2bd19a1c3d083b66447e7002e6c68/Micropython/Images/uPython.PNG)
  ![alt text](https://github.com/mjtroniks/Mojobot/blob/9e95f15281b2bd19a1c3d083b66447e7002e6c68/Micropython/Images/Enable%20Raspberry%20pico%20support.PNG)
 
-## Installing libraries
+## Installing Micropython support package
 
 5. **Install raspberry libraries:**
    - Click on the blue message on the top right hand corner to install the Pico libraries
@@ -44,7 +44,7 @@ Welcome to the Mojobot wiki!
 
 ![main file](https://github.com/mjtroniks/Mojobot/assets/91319956/1c5103db-09cc-4012-a6b8-8675319eb91a)
 
-## Micropython code
+## Micropython code upload
 
 7. **Write MicroPython Code:**
    - Open `main.py` circled in read and delete all sample code from the main file. 
@@ -93,6 +93,8 @@ while True:
     sleep(0.5)
 
 ```
+## Installing imported libraries
+
 8. **Run micropython code:** 
 
    - Notice that the import machine library required is underlined in red, the code will trigger an error if the code is run
