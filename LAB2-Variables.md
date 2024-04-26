@@ -1,3 +1,4 @@
+```
 ## Understanding Variables
 
 ### 1. Integer (`int`)
@@ -70,9 +71,9 @@ green_pin = Pin(8, Pin.OUT)
 blue_pin = Pin(9, Pin.OUT)
 
 # Define PWM objects for smooth intensity control
-red_pwm = PWM(red_pin)
-green_pwm = PWM(green_pin)
-blue_pwm = PWM(blue_pin)
+red_pwm = PWM(red_pin, freq=1000)    # PWM frequency set to 1000 Hz
+green_pwm = PWM(green_pin, freq=1000)
+blue_pwm = PWM(blue_pin, freq=1000)
 
 # Define variables for color intensity
 red_intensity = 255     # Max intensity for red (0 to 255)
@@ -107,3 +108,4 @@ blue_pwm.duty_u16(0)
 ```
 
 In the code for controlling the RGB LED, the value `256*256` is used because PWM (Pulse Width Modulation) on Raspberry Pi Pico uses a 16-bit resolution. This means that the duty cycle (intensity) can range from 0 to 65535 (2^16 - 1). However, the `duty_u16()` method expects a value scaled from 0 to 65535, and since our intensity values are from 0 to 255, we multiply them by 256 to scale them up to the required range.
+```
