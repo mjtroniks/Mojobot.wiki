@@ -42,7 +42,11 @@ BLUE  pin9
 
 3. **Testing the Circuit:**
 
-    Once all connections are made, plug in your Pico via the USB cable and copy the following code to the main file.
+    Once all connections are made, plug in your Pico via the USB cable and copy the following code to the main file. This is the same code from the blink example. We are going to modify it by changing the "LED" parameter to the pin number for the RED LED. 
+
+Change applied to blink the red led:
+
+led = machine.Pin("LED", machine.Pin.OUT) => led = machine.Pin(7, machine.Pin.OUT) 
 
 ```python
 """
@@ -84,13 +88,8 @@ while True:
     sleep(0.5)
 
 ``` 
-
-
-
+ 
     
-    If everything is wired correctly, the RGB LED should illuminate, displaying a combination of colors.
-
-    Witnessing the LED light up signifies the successful completion of your circuit! 
 
 ## Troubleshooting Tips:
 
