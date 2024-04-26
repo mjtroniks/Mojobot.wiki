@@ -90,7 +90,7 @@ while True:
 8. **Run micropython code:** 
 
    - Notice that the import machine library required is underlined in red, the code will trigger an error if the code is run
-   - Click on File -> Settings -> Project and select the Project Interpreter tab
+   - Click on File -> Settings -> Project and select the Project Interpreter tab, as shown in the images below
    - Click on the plus sign on the left hand corner, this will open the library manager
    - Type machine on the search box and click on install button located on the bottom left hand corner
    - After successful installation a green message appear and the window can be closed and OK the settings window
@@ -101,8 +101,9 @@ while True:
 
 ![Install libraries](https://github.com/mjtroniks/Mojobot/assets/91319956/804b2fce-6ead-427b-a654-499955692e32)
 ![Library manager](https://github.com/mjtroniks/Mojobot/assets/91319956/c99c7fbf-6406-4be0-9957-3fb24377c4a9)
-![Library manager](https://github.com/mjtroniks/Mojobot/assets/91319956/6833779f-649d-4d63-b43e-2c1388f0e2b3)
+
 if there is an error in the installation:
+
 ![error install library](https://github.com/mjtroniks/Mojobot/assets/91319956/a0280114-bd07-4d2b-8dff-2748b24fbdad)
 ![machine mycropython](https://github.com/mjtroniks/Mojobot/assets/91319956/6dd361a6-e4a9-4beb-b94b-87b70f9ba9b5)
 
