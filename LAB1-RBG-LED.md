@@ -7,7 +7,10 @@ To embark on creating your first RGB LED circuit, let's delve into understanding
 
 In this exercise, we'll be illuminating an RGB LED, which stands for Red, Green, Blue Light Emitting Diode. Unlike a standard LED, an RGB LED can emit light in multiple colors by adjusting the intensity of its red, green, and blue components. 
 
-The LED we are going to use is called a common cathode this means that the longer leg in the led has to be connected to ground. The other connections are:
+## What We'll Build
+
+Our objective is to power an RGB LED connected to the Raspberry Pi Pico. The RGB LED has four legs, with one for each color (red, green, blue), and a common anode or cathode. 
+The LED we are going to use is called a common cathode this means that the longer leg in the led has to be connected to ground. The other connections  are as following:
 
 RED   pin7
 GREEN pin8
@@ -15,23 +18,23 @@ BLUE  pin9
 
 ![common cathode led](https://github.com/mjtroniks/Mojobot/assets/91319956/b2e0762e-d196-4860-862c-009f3b93c82d)
 
-## What We'll Build
-
-Our objective is to power an RGB LED connected to the Raspberry Pi Pico. The RGB LED has four legs, with one for each color (red, green, blue), and a common anode or cathode. We'll be connecting the red, green, and blue legs to pins 7, 8, and 9 respectively on the Pico.
-
 ## Instructions:
 
 1. **Establishing Power Connections:**
 
-    Begin by ensuring the Pico is powered off. Connect one of the ground pins (e.g., Pin 3 in Row I or J) to the top ground (-) rail of the breadboard using a black wire. This establishes the ground connection for the circuit.
-
-    Next, connect the positive side of the power rail. Run a red wire from Pin 5 (Row I or J) to the top positive (red) rail. Pin 5 on the Pico outputs 3.3 volts of power when the Pico is powered up.
+    The Raspberry pico will be powered by the USB port.
 
 2. **Connecting the RGB LED:**
 
-    Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg to Pin 7, the green leg to Pin 8, and the blue leg to Pin 9, preferably in Row F.
+    Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 7.
 
-    Now, connect the common leg (cathode or anode) of the LED to ground. Run a black wire from any Row G-J to the top ground (negative) rail.
+![flat side rgb](https://github.com/mjtroniks/Mojobot/assets/91319956/0915762a-d910-4218-9526-aa3d16622fc1)
+
+    Repeat the connections using the above diagram describing the LED legs.
+
+    Now, connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Raspberry pico ground to the breadboard ground.
+
+![Single led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/11c40b5c-a3b7-448c-9fa1-2cf71146719e)
 
 3. **Testing the Circuit:**
 
