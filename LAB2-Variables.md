@@ -1,0 +1,99 @@
+## Understanding Variables
+
+### 1. Integer (`int`)
+
+An integer variable (`int`) is like a box that holds whole numbers. These numbers don't have any decimal points. Imagine it as a jar filled with marbles, where each marble represents a whole number.
+
+#### Example:
+```python
+# Define an integer variable
+age = 10
+```
+
+In this example, `age` is an integer variable storing the value `10`. It represents someone's age, which is always a whole number.
+
+### 2. Floating Point Number (`float`)
+
+A floating-point variable (`float`) is similar to an integer, but it can also hold numbers with decimal points. Think of it as a jar that can hold both marbles and water.
+
+#### Example:
+```python
+# Define a floating-point variable
+temperature = 23.5
+```
+
+Here, `temperature` is a floating-point variable storing the value `23.5`, which could represent the temperature in degrees Celsius.
+
+### 3. String (`str`)
+
+A string variable (`str`) holds a sequence of characters, like words or sentences. It's like a box filled with letters forming words.
+
+#### Example:
+```python
+# Define a string variable
+name = "Alice"
+```
+
+In this case, `name` is a string variable storing the word `"Alice"`, representing someone's name.
+
+### 4. Boolean (`bool`)
+
+A boolean variable (`bool`) holds either `True` or `False`. It's like a switch that can be either ON (`True`) or OFF (`False`).
+
+#### Example:
+```python
+# Define a boolean variable
+is_raining = False
+```
+
+Here, `is_raining` is a boolean variable indicating whether it's raining (`True`) or not (`False`).
+
+## Applying Variables to Control an RGB LED
+
+Now, let's see how we can use these variables to control an RGB LED connected to pins 7, 8, and 9 on Raspberry Pi Pico.
+
+```python
+from machine import Pin, PWM
+import time
+
+# Define pins for RGB LED
+red_pin = Pin(7, Pin.OUT)
+green_pin = Pin(8, Pin.OUT)
+blue_pin = Pin(9, Pin.OUT)
+
+# Define PWM objects for smooth intensity control
+red_pwm = PWM(red_pin)
+green_pwm = PWM(green_pin)
+blue_pwm = PWM(blue_pin)
+
+# Define variables for color intensity
+red_intensity = 255     # Max intensity for red (0 to 255)
+green_intensity = 128   # Medium intensity for green (0 to 255)
+blue_intensity = 0      # No intensity for blue (0 to 255)
+
+# Apply color to RGB LED using variables
+red_pwm.duty_u16(red_intensity * 256)     # Set red intensity
+green_pwm.duty_u16(green_intensity * 256) # Set green intensity
+blue_pwm.duty_u16(blue_intensity * 256)   # Set blue intensity
+
+# Wait for a while
+time.sleep(5)
+
+# Change color intensity
+red_intensity = 0
+green_intensity = 255
+blue_intensity = 255
+
+# Apply new color to RGB LED
+red_pwm.duty_u16(red_intensity * 256)
+green_pwm.duty_u16(green_intensity * 256)
+blue_pwm.duty_u16(blue_intensity * 256)
+
+# Wait for a while
+time.sleep(5)
+
+# Turn off the LED
+red_pwm.duty_u16(0)
+green_pwm.duty_u16(0)
+blue_pwm.duty_u16(0)
+```
