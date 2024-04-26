@@ -1,4 +1,4 @@
-```
+
 ## Understanding Variables
 
 ### 1. Integer (`int`)
