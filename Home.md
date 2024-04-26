@@ -87,8 +87,17 @@ while True:
     sleep(0.5)
 
 ```
-
 8. **Run micropython code:** 
+
+   - Notice that the machine library required is underlined in red
+   - Click on File -> Settings and Select the project tab
+   - Click on the plus sign on the left hand corner, this will open the library manager
+   - Type machine on the search box and click on install button located on the bottom left hand corner
+   - After successful installation a green message appear and the window can be closed 
+   - The machine library should not be underlined after this step 
+
+
+9. **Run micropython code:** 
 
    - Connect your Raspberry Pi Pico.
    - Right-click anywhere in the editor and choose **"Run Flash main.py"** to execute your MicroPython code.
@@ -98,7 +107,7 @@ while True:
 
 [![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/2d5ea12d-c6b4-4eed-b0b7-bd88c9130730)](https://github.com/mjtroniks/Mojobot/assets/91319956/337c32e1-be6a-4129-96bc-3f552dda97c5)
 
-9. **Additional Notes:**
+10. **Additional Notes:**
    - **Main File Limitation:**
      - MicroPython programs for Raspberry Pi Pico must be named `main.py`. Ensure your main code is in a file named `main.py` for the bootloader to execute it on startup.
 
