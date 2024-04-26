@@ -89,12 +89,24 @@ while True:
 ```
 8. **Run micropython code:** 
 
-   - Notice that the machine library required is underlined in red
-   - Click on File -> Settings and Select the project tab
+   - Notice that the import machine library required is underlined in red, the code will trigger an error if the code is run
+   - Click on File -> Settings -> Project and select the Project Interpreter tab
    - Click on the plus sign on the left hand corner, this will open the library manager
    - Type machine on the search box and click on install button located on the bottom left hand corner
-   - After successful installation a green message appear and the window can be closed 
+   - After successful installation a green message appear and the window can be closed and OK the settings window
    - The machine library should not be underlined after this step 
+
+![Pasting blink sample code](https://github.com/mjtroniks/Mojobot/assets/91319956/b89cf79e-98ef-48ad-b851-b308637543db)
+![File settings](https://github.com/mjtroniks/Mojobot/assets/91319956/ec53e037-e078-4410-9365-66b60ffb8eec)
+
+![Install libraries](https://github.com/mjtroniks/Mojobot/assets/91319956/804b2fce-6ead-427b-a654-499955692e32)
+![Library manager](https://github.com/mjtroniks/Mojobot/assets/91319956/c99c7fbf-6406-4be0-9957-3fb24377c4a9)
+![Library manager](https://github.com/mjtroniks/Mojobot/assets/91319956/6833779f-649d-4d63-b43e-2c1388f0e2b3)
+if there is an error in the installation:
+![error install library](https://github.com/mjtroniks/Mojobot/assets/91319956/a0280114-bd07-4d2b-8dff-2748b24fbdad)
+![machine mycropython](https://github.com/mjtroniks/Mojobot/assets/91319956/6dd361a6-e4a9-4beb-b94b-87b70f9ba9b5)
+
+![succesfull install](https://github.com/mjtroniks/Mojobot/assets/91319956/73bce70b-2003-4de4-b4af-b79b244361a1)
 
 
 9. **Run micropython code:** 
