@@ -128,7 +128,7 @@ if there is an error in the installation:
 
 [![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/2d5ea12d-c6b4-4eed-b0b7-bd88c9130730)](https://github.com/mjtroniks/Mojobot/assets/91319956/337c32e1-be6a-4129-96bc-3f552dda97c5)
 
-10. **Additional Notes:**
+## **Additional Notes(Limitations):**
    - **Main File Limitation:**
      - MicroPython programs for Raspberry Pi Pico must be named `main.py`. Ensure your main code is in a file named `main.py` for the bootloader to execute it on startup.
 
