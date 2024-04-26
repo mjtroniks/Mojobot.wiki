@@ -96,7 +96,7 @@ while True:
 
 ![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/eedfcdd0-d6bc-4df0-ac47-36a022f0c849)
 
-![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/2d5ea12d-c6b4-4eed-b0b7-bd88c9130730)
+[![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/2d5ea12d-c6b4-4eed-b0b7-bd88c9130730)](https://github.com/mjtroniks/Mojobot/assets/91319956/337c32e1-be6a-4129-96bc-3f552dda97c5)
 
 9. **Additional Notes:**
    - **Main File Limitation:**
