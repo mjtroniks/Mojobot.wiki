@@ -32,21 +32,24 @@ BLUE  pin9
 
    2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 7. Repeat the connections using the above diagram describing the LED legs.
 
-
-
-
-    
-    
+   
 
 ![Single led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/11c40b5c-a3b7-448c-9fa1-2cf71146719e)
 
 3. **Testing the Circuit:**
 
-    Once all connections are made, plug in your Pico via the USB cable and copy the following code to the main file. This is the same code from the blink example. We are going to modify it by changing the "LED" parameter to the pin number for the RED LED. 
+    1. Once all connections are made, plug in your Pico via the USB cable and copy the following code to the main file. This is the same code from the blink example. We are going to modify it by changing the "LED" parameter to the pin number for the RED LED.
 
-Change applied to blink the red led:
+    2. Upload the code below by clicking on the top Menu RUN and select run flash. 
+    3. After testing the RED LED blinking we can test the Green and Blue LED :)
 
-led = machine.Pin("LED", machine.Pin.OUT) => led = machine.Pin(7, machine.Pin.OUT) 
+Line of code to blink the onboard LED:
+
+led = machine.Pin("LED", machine.Pin.OUT) 
+
+Line of code to blink the RED LED:
+
+led = machine.Pin(7, machine.Pin.OUT) 
 
 ```python
 """
@@ -71,7 +74,7 @@ import machine
 from time import *
 
 # Define the LED pin
-led = machine.Pin("LED", machine.Pin.OUT)
+led = machine.Pin(7, machine.Pin.OUT)
 
 # Main loop to toggle the LED
 while True:
