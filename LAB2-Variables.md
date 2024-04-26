@@ -8,9 +8,11 @@ An integer variable (`int`) is like a box that holds whole numbers. These number
 ```python
 # Define an integer variable
 age = 10
+print(age)          # Output: 10
+print(type(age))    # Output: <class 'int'>
 ```
 
-In this example, `age` is an integer variable storing the value `10`. It represents someone's age, which is always a whole number.
+In this example, `age` is an integer variable storing the value `10`. It represents someone's age, which is always a whole number. The `type()` function tells us that `age` is of type `int`, which stands for integer.
 
 ### 2. Floating Point Number (`float`)
 
@@ -20,9 +22,11 @@ A floating-point variable (`float`) is similar to an integer, but it can also ho
 ```python
 # Define a floating-point variable
 temperature = 23.5
+print(temperature)          # Output: 23.5
+print(type(temperature))    # Output: <class 'float'>
 ```
 
-Here, `temperature` is a floating-point variable storing the value `23.5`, which could represent the temperature in degrees Celsius.
+Here, `temperature` is a floating-point variable storing the value `23.5`, which could represent the temperature in degrees Celsius. The `type()` function tells us that `temperature` is of type `float`.
 
 ### 3. String (`str`)
 
@@ -32,9 +36,11 @@ A string variable (`str`) holds a sequence of characters, like words or sentence
 ```python
 # Define a string variable
 name = "Alice"
+print(name)          # Output: Alice
+print(type(name))    # Output: <class 'str'>
 ```
 
-In this case, `name` is a string variable storing the word `"Alice"`, representing someone's name.
+In this case, `name` is a string variable storing the word `"Alice"`, representing someone's name. The `type()` function tells us that `name` is of type `str`.
 
 ### 4. Boolean (`bool`)
 
@@ -44,9 +50,11 @@ A boolean variable (`bool`) holds either `True` or `False`. It's like a switch t
 ```python
 # Define a boolean variable
 is_raining = False
+print(is_raining)          # Output: False
+print(type(is_raining))    # Output: <class 'bool'>
 ```
 
-Here, `is_raining` is a boolean variable indicating whether it's raining (`True`) or not (`False`).
+Here, `is_raining` is a boolean variable indicating whether it's raining (`True`) or not (`False`). The `type()` function tells us that `is_raining` is of type `bool`.
 
 ## Applying Variables to Control an RGB LED
 
@@ -97,3 +105,5 @@ red_pwm.duty_u16(0)
 green_pwm.duty_u16(0)
 blue_pwm.duty_u16(0)
 ```
+
+In the code for controlling the RGB LED, the value `256*256` is used because PWM (Pulse Width Modulation) on Raspberry Pi Pico uses a 16-bit resolution. This means that the duty cycle (intensity) can range from 0 to 65535 (2^16 - 1). However, the `duty_u16()` method expects a value scaled from 0 to 65535, and since our intensity values are from 0 to 255, we multiply them by 256 to scale them up to the required range.
