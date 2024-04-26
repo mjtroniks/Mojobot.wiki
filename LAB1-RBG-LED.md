@@ -28,7 +28,7 @@ BLUE  pin9
 
 ![flat side rgb](https://github.com/mjtroniks/Mojobot/assets/91319956/0915762a-d910-4218-9526-aa3d16622fc1)
 
-   1. Connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Raspberry pico ground to the breadboard ground.
+   1. Connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Raspberry pico ground to the breadboard ground. All ground connections are represented by a black wire which is a standard in electronics.
 
    2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 7. Repeat the connections using the above diagram describing the LED legs.
 
@@ -42,7 +42,53 @@ BLUE  pin9
 
 3. **Testing the Circuit:**
 
-    Once all connections are made, plug in your Pico via the USB cable. If everything is wired correctly, the RGB LED should illuminate, displaying a combination of colors.
+    Once all connections are made, plug in your Pico via the USB cable and copy the following code to the main file.
+
+```python
+"""
+*****************************
+* Developer: MJtronics
+* Date: 2024-01-15
+*****************************
+
+Description:
+This code controls an LED using the machine module on a microcontroller.
+The LED is intended to blink on and off repeatedly, with each state lasting
+for 0.5 seconds, creating a visible blinking effect.
+
+Expected Results:
+- The LED should turn on for 0.5 seconds.
+- Then, the LED should turn off for 0.5 seconds.
+- This on-off cycle should repeat indefinitely.
+
+"""
+
+import machine
+from time import *
+
+# Define the LED pin
+led = machine.Pin("LED", machine.Pin.OUT)
+
+# Main loop to toggle the LED
+while True:
+    # Turn on the LED
+    led.on()
+
+    # Pause for 0.5 seconds
+    sleep(0.5)
+
+    # Turn off the LED
+    led.off()
+
+    # Pause for 0.5 seconds
+    sleep(0.5)
+
+``` 
+
+
+
+    
+    If everything is wired correctly, the RGB LED should illuminate, displaying a combination of colors.
 
     Witnessing the LED light up signifies the successful completion of your circuit! 
 
@@ -52,11 +98,7 @@ Always ensure the circuit is complete, allowing electricity to flow from the pos
 
 Regularly verify that the circuit is closed, as an open circuit obstructs the flow of electricity, rendering the circuit non-functional.
 
-## Wiring Diagram:
 
-For a visual representation of the circuit setup, refer to the following wiring diagram:
-
-![RGB LED Wiring Diagram](/images/rgb_circuit_bb.png)
 
 ### Additional Resources:
 
