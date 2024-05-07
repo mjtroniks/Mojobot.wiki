@@ -1,4 +1,3 @@
-### Functions
 Functions are blocks of code that perform specific tasks and can be called from other parts of the program. They enhance code modularity and reusability by encapsulating functionality into named units.
 
 1. **Passing Arguments**:
