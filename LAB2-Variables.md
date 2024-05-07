@@ -109,3 +109,25 @@ blue_pwm.duty_u16(0)
 
 In the code for controlling the RGB LED, the value `256*256` is used because PWM (Pulse Width Modulation) on Raspberry Pi Pico uses a 16-bit resolution. This means that the duty cycle (intensity) can range from 0 to 65535 (2^16 - 1). However, the `duty_u16()` method expects a value scaled from 0 to 65535, and since our intensity values are from 0 to 255, we multiply them by 256 to scale them up to the required range.
 ```
+In this code, variables are used to control the intensity of each color (red, green, and blue) in an RGB LED. Let's break down how variables are used in this code:
+
+1. **Defining Pin and PWM Objects:**
+   - Three pin objects (`red_pin`, `green_pin`, `blue_pin`) are created using the `Pin` class from the `machine` module. These pins correspond to the GPIO pins connected to the red, green, and blue channels of the RGB LED.
+   - Three PWM objects (`red_pwm`, `green_pwm`, `blue_pwm`) are created using the `PWM` class from the `machine` module. These objects are used for smooth intensity control of each color channel.
+
+2. **Defining Variables for Color Intensity:**
+   - Three variables (`red_intensity`, `green_intensity`, `blue_intensity`) are defined to represent the intensity of each color channel.
+   - `red_intensity` is set to `255`, representing maximum intensity for red (0 to 255).
+   - `green_intensity` is set to `128`, representing medium intensity for green (0 to 255).
+   - `blue_intensity` is set to `0`, representing no intensity for blue (0 to 255).
+
+3. **Applying Color to RGB LED Using Variables:**
+   - PWM duty cycle is adjusted for each color channel using the `duty_u16()` method of the PWM objects.
+   - The intensity values stored in the variables (`red_intensity`, `green_intensity`, `blue_intensity`) are multiplied by `256` to scale them to the appropriate range for PWM duty cycle (0 to 65535).
+
+4. **Changing Color Intensity:**
+   - After waiting for a while (5 seconds), the intensity of each color is changed by updating the values of the intensity variables (`red_intensity`, `green_intensity`, `blue_intensity`).
+   - New intensity values are applied to the RGB LED using the `duty_u16()` method of the PWM objects.
+
+5. **Turning Off the LED:**
+   - Finally, after another delay, the duty cycle for each color channel is set to `0` using the `duty_u16()` method to turn off the LED.
