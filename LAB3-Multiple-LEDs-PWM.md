@@ -60,9 +60,29 @@ else:
 
 This code controls two sets of RGB LEDs using PWM signals on a microcontroller. It gradually increases and decreases the duty cycle of both sets of RGB LEDs, creating a smooth fading effect. One set is labeled "RGB Left" and the other "RGBR."
 
-## Connection Setup:
+# Circuit Description
 
-Both sets of RGB LEDs are configured as common cathode. Here's how they are connected:
+## Overview:
+This circuit utilizes a Raspberry Pi Pico microcontroller to control two sets of RGB LEDs using PWM signals. The PWM signals enable gradual changes in the LED brightness, creating a smooth fading effect. Each set of RGB LEDs consists of three individual LEDs (red, green, and blue) connected in parallel, commonly known as common cathode RGB LEDs.
+
+## Connections:
+### For RGB Left:
+- **Red LED:** Connect the cathode (-) to Pin 22 (GP22) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
+- **Green LED:** Connect the cathode (-) to Pin 20 (GP20) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
+- **Blue LED:** Connect the cathode (-) to Pin 21 (GP21) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
+
+### For RGBR:
+- **Red LED:** Connect the cathode (-) to Pin 7 (GP7) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
+- **Green LED:** Connect the cathode (-) to Pin 8 (GP8) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
+- **Blue LED:** Connect the cathode (-) to Pin 9 (GP9) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
+
+## Notes:
+- Ensure proper polarity when connecting the LEDs. The longer lead is the cathode (-), which should be connected to ground (GND).
+- Use current-limiting resistors (330 ohms in this case) to prevent damage to the LEDs and the microcontroller.
+- Double-check the connections and verify that there are no short circuits before powering up the circuit.
+
+
+
 
 ![LED setup breadboard](https://github.com/mjtroniks/Mojobot/assets/91319956/c27801b9-aaa6-4813-95fc-8a1c42557013)
 
