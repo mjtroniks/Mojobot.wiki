@@ -6,6 +6,7 @@ num = 1
 while num <= 5:
     print(num)
     num += 1
+```
 ### 2. **For Loop:**
 A for loop is used to iterate over a sequence (e.g., a list or range). Example:
 ```python
