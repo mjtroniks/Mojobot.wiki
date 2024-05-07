@@ -12,9 +12,9 @@ In this exercise, we'll be illuminating an RGB LED, which stands for Red, Green,
 Our objective is to power an RGB LED connected to the Raspberry Pi Pico. The RGB LED has four legs, with one for each color (red, green, blue), and a common anode or cathode. 
 The LED we are going to use is called a common cathode this means that the longer leg in the led has to be connected to ground. The other connections  are as following:
 
-RED   pin7
-GREEN pin8
-BLUE  pin9 
+RED   pin22
+GREEN pin21
+BLUE  pin20
 
 ![common cathode led](https://github.com/mjtroniks/Mojobot/assets/91319956/b2e0762e-d196-4860-862c-009f3b93c82d)
 
@@ -30,7 +30,7 @@ BLUE  pin9
 
    1. Connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Raspberry pico ground to the breadboard ground. All ground connections are represented by a black wire which is a standard in electronics.
 
-   2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 7. Repeat the connections using the above diagram describing the LED legs.
+   2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 22. Repeat the connections using the above diagram describing the LED legs.
 
    
 
@@ -47,9 +47,9 @@ BLUE  pin9
 ```python
 led = machine.Pin("LED", machine.Pin.OUT) 
 ```
-### Line of code to blink the RIGHT RED LED modify in the example code below:
+### Line of code to blink the RIGHT LEFT LED modify in the example code below (See label next to led on the robot car):
 ```python
-led = machine.Pin(7, machine.Pin.OUT) 
+led = machine.Pin(22, machine.Pin.OUT) 
 ```
 ```python
 """
@@ -74,7 +74,7 @@ import machine
 from time import *
 
 # Define the LED pin
-led = machine.Pin(7, machine.Pin.OUT)
+led = machine.Pin(22, machine.Pin.OUT)
 
 # Main loop to toggle the LED
 while True:
