@@ -56,7 +56,7 @@ else:
 - **For Loop:** The for loops gradually change the duty cycle of the PWM signals, resulting in smooth transitions between LED brightness levels.
 - **Conditional Statements:** Conditional statements are used to check conditions such as whether a number is even or odd, which can influence the behavior of the code.
 
-# Description
+# Circuit Description
 
 This code controls two sets of RGB LEDs using PWM signals on a microcontroller. It gradually increases and decreases the duty cycle of both sets of RGB LEDs, creating a smooth fading effect. One set is labeled "RGB Left" and the other "RGBR."
 
