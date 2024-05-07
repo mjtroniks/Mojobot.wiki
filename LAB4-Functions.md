@@ -4,9 +4,13 @@ Functions are blocks of code that perform specific tasks and can be called from 
    Functions can receive data from the caller by passing arguments. These arguments are variables or values provided to the function to perform its task. For example:
    ```python
    # Function definition with arguments
-   def set_rgb_led(r_value, g_value, b_value):
-       # Function body using passed arguments
-       print(f"Setting RGB LED with values: R={r_value}, G={g_value}, B={b_value}")
+   def set_rgb_led(pwm_red, pwm_green, pwm_blue, r_value, g_value, b_value):
+    """
+    Set PWM values for the RGB LED to display a specific color.
+    """
+    pwm_red.duty_u16(r_value)
+    pwm_green.duty_u16(g_value)
+    pwm_blue.duty_u16(b_value)
    ```
 
 # 2. **Separate Returning Values**:
@@ -19,17 +23,6 @@ Functions are blocks of code that perform specific tasks and can be called from 
        return int((user_input / 255) * 65535)
    ```
 
-# 3. **Passing Arguments and Returning Values Together**:
-   Functions can both receive arguments and return values. This allows for complex interactions between the caller and the function. For example:
-   ```python
-   # Function definition with arguments and return value
-   def get_brightness_input(prompt):
-       # Function body prompting the user for input and returning the entered value
-       user_input = int(input(prompt))
-       # Perform some processing on the input (if needed)
-       brightness_percent = max(0, min(255, user_input))  # Ensure input is within range
-       return brightness_percent  # Return the processed value
-   ```
 
 ## **Example (Passing arguments to the function)**
 ```python
