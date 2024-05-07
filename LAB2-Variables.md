@@ -59,7 +59,7 @@ Here, `is_raining` is a boolean variable indicating whether it's raining (`True`
 
 ## Applying Variables to Control an RGB LED
 
-Now, let's see how we can use these variables to control an RGB LED connected to pins 7, 8, and 9 on Raspberry Pi Pico.
+Now, let's see how we can use these variables to control the RIGHT RGB LED connected to pins 7, 8, and 9 on Raspberry Pi Pico.
 
 ```python
 from machine import Pin, PWM
