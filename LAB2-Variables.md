@@ -108,7 +108,7 @@ blue_pwm.duty_u16(0)
 ```
 
 In the code for controlling the RGB LED, the value `256*256` is used because PWM (Pulse Width Modulation) on Raspberry Pi Pico uses a 16-bit resolution. This means that the duty cycle (intensity) can range from 0 to 65535 (2^16 - 1). However, the `duty_u16()` method expects a value scaled from 0 to 65535, and since our intensity values are from 0 to 255, we multiply them by 256 to scale them up to the required range.
-```
+
 In this code, variables are used to control the intensity of each color (red, green, and blue) in an RGB LED. Let's break down how variables are used in this code:
 
 1. **Defining Pin and PWM Objects:**
