@@ -43,11 +43,11 @@ BLUE  pin9
     2. Upload the code below by clicking on the top Menu RUN and select run flash. 
     3. After testing the RED LED blinking we can test the Green and Blue LED :)
 
-Line of code to blink the onboard LED:
+### Line of code to blink the onboard LED:
 
 led = machine.Pin("LED", machine.Pin.OUT) 
 
-Line of code to blink the RED LED:
+### Line of code to blink the RIGHT RED LED:
 
 led = machine.Pin(7, machine.Pin.OUT) 
 
