@@ -132,7 +132,7 @@ In this code, variables are used to control the intensity of each color (red, gr
 5. **Turning Off the LED:**
    - Finally, after another delay, the duty cycle for each color channel is set to `0` using the `duty_u16()` method to turn off the LED.
 
-# **PWM**
+## **PWM Frequencies**
 
 The PWM frequency options available on the Raspberry Pi Pico depend on the firmware version and the specific MicroPython or CircuitPython libraries you are using. Generally, common PWM frequencies include:
 
