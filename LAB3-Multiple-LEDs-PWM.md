@@ -14,6 +14,7 @@ A for loop is used to iterate over a sequence (e.g., a list or range). Example:
 colors = ['red', 'green', 'blue']
 for color in colors:
     print(color)
+```
 ### 3. **Conditional Statements:**
 Conditional statements allow executing different code based on certain conditions. Example:
 ```python
@@ -23,6 +24,7 @@ if num % 2 == 0:
     print("Even")
 else:
     print("Odd")
+```
 ### 4. **Function Calls:**
 Functions encapsulate a block of code for reuse. Example:
 ```python
@@ -32,6 +34,7 @@ def square(x):
 
 result = square(4)
 print(result)  # Output: 16
+```
 ## Applying Control Flow in the Code:
 
 - **Looping:** The main loop ensures that the code continuously runs, creating a perpetual fading effect for the RGB LEDs.
