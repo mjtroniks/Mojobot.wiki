@@ -83,12 +83,12 @@ This circuit utilizes a Raspberry Pi Pico microcontroller to control two sets of
 
 ![LED setup breadboard](https://github.com/mjtroniks/Mojobot/assets/91319956/c27801b9-aaa6-4813-95fc-8a1c42557013)
 
-- **RGB Left (Common Cathode):**
+- **RGB Left (Common Cathode to GND):**
   - Red: Connected to GP22
   - Green: Connected to GP20
   - Blue: Connected to GP21
 
-- **RGBR (Common Cathode):**
+- **RGBR (Common Cathode to GND):**
   - Red: Connected to GP7
   - Green: Connected to GP8
   - Blue: Connected to GP9
