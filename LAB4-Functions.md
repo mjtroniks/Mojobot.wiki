@@ -123,7 +123,7 @@ while True:
     set_rgb_led(pwm_red_left, pwm_green_left, pwm_blue_left, 0, 255, 0)
     sleep(2)
 ```
-## **Example (User input to pass argument to the fuction)**
+## **Example (User input to pass argument to the function)**
 ```python
 """
 *****************************
