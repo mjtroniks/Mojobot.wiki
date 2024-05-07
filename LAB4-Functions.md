@@ -109,8 +109,7 @@ while True:
     set_rgb_led(pwm_red_left, pwm_green_left, pwm_blue_left, 0, rgbColor, 0)
     sleep(2)
 
-    rgbColor1 = map_user_input(0)
-    rgbColor2 = map_user_input(255)
+   
     set_rgb_led(pwm_red_right, pwm_green_right, pwm_blue_right, 0, rgbColor, 0)
     set_rgb_led(pwm_red_left, pwm_green_left, pwm_blue_left, rgbColor, 0, 0)
     sleep(2)
