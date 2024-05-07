@@ -59,16 +59,16 @@ Here, `is_raining` is a boolean variable indicating whether it's raining (`True`
 
 ## Applying Variables to Control an RGB LED
 
-Now, let's see how we can use these variables to control the RIGHT RGB LED connected to pins 7, 8, and 9 on Raspberry Pi Pico.
+Now, let's see how we can use these variables to control the LEFT RGB LED connected to pins 22, 21, and 20 on Raspberry Pi Pico.
 
 ```python
 from machine import Pin, PWM
 import time
 
 # Define pins for RGB LED
-red_pin = Pin(7, Pin.OUT)
-green_pin = Pin(8, Pin.OUT)
-blue_pin = Pin(9, Pin.OUT)
+red_pin = Pin(22, Pin.OUT)
+green_pin = Pin(21, Pin.OUT)
+blue_pin = Pin(20, Pin.OUT)
 
 # Define PWM objects for smooth intensity control
 red_pwm = PWM(red_pin, freq=1000)    # PWM frequency set to 1000 Hz
