@@ -21,6 +21,7 @@ for level in range(5):
     print("Level", level)
     for block in range(level + 1):
         print("Block", block)
+```
 ### 1. **While Loop:**
 Looping allows executing a block of code repeatedly. Here's an example:
 ```python
