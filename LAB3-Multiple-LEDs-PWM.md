@@ -49,22 +49,12 @@ if num % 2 == 0:
 else:
     print("Odd")
 ```
-### 4. **Function Calls:**
-Functions encapsulate a block of code for reuse. Example:
-```python
-# Example: Function to calculate the square of a number
-def square(x):
-    return x ** 2
 
-result = square(4)
-print(result)  # Output: 16
-```
 ## Applying Control Flow in the Code:
 
 - **Looping:** The main loop ensures that the code continuously runs, creating a perpetual fading effect for the RGB LEDs.
 - **For Loop:** The for loops gradually change the duty cycle of the PWM signals, resulting in smooth transitions between LED brightness levels.
 - **Conditional Statements:** Conditional statements are used to check conditions such as whether a number is even or odd, which can influence the behavior of the code.
-- **Function Calls:** Function calls are used to encapsulate repetitive or complex tasks, making the code more modular and easier to read.
 
 # Description
 
