@@ -22,7 +22,7 @@ Functions are blocks of code that perform specific tasks and can be called from 
        user_input = max(0, min(255, user_input))
        return int((user_input / 255) * 65535)
    ```
-## **Example 1 (Passing arguments to the function)**
+## **Example 1 (Single LED control)**
 ```python
 #*****************************
 #* Developer: MJtronics
