@@ -11,7 +11,7 @@ Indentation defines the structure of control flow statements such as loops, cond
 ## 3. Execution Flow:
 Indentation determines the flow of execution in a program. Code blocks that are indented under a control flow statement are executed as part of that block. Incorrect indentation can lead to logic errors and unexpected behavior.
 
-## Examples for Kids:
+## Examples:
 
 ### Example 1: Building a Tower with Blocks
 
