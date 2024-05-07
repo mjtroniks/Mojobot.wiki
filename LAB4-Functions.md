@@ -1,6 +1,6 @@
 Explanation:
 
-Functions are blocks of code that perform specific tasks and can be called from other parts of the program. They enhance code modularity and reusability by encapsulating functionality into named units.
+CFunctions are blocks of code that perform specific tasks and can be called from other parts of the program. They enhance code modularity and reusability by encapsulating functionality into named units.
 
 1. **Passing Arguments**:
    Functions can receive data from the caller by passing arguments. These arguments are variables or values provided to the function to perform its task. For example:
@@ -11,7 +11,7 @@ Functions are blocks of code that perform specific tasks and can be called from 
        print(f"Setting RGB LED with values: R={r_value}, G={g_value}, B={b_value}")
    ```
 
-2. **Returning Values**:
+2. **Separate Returning Values**:
    Functions can return data to the caller using the `return` statement. The returned value can be of any data type supported by Python. For example:
    ```python
    # Function definition with return value
