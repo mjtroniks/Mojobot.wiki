@@ -16,6 +16,10 @@ This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read d
 - Ensure proper connections with resistors and jumper wires.
 
 ## Code Explanation:
+### Sensor readings
+- White or reflective surface reads a 0
+- Black or non reflective surface reads a 1
+
 ```python
 from machine import Pin  # Import the Pin class from the machine module
 import utime  # Import the utime module for time-related functions
