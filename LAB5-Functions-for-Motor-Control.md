@@ -8,10 +8,10 @@ In this tutorial, we'll learn how to control motors using functions and PWM (Pul
 
 To follow this tutorial, you'll need the following components:
 
-- 2 DC motors
-- 2 motor driver modules (if required)
+- 2 x 3v DC motors 
+- 3V Motor driver module with two channels (recommended https://wiki.dfrobot.com/2x1.2A_DC_Motor_Driver__TB6612FNG__SKU__DRI0044)
 - Jumper wires
-- Microcontroller (e.g., Arduino, Raspberry Pi, ESP32)
+- Raspberry Pi Pico
 
 ## Hardware Connections
 ![Motor diver circuit](https://github.com/mjtroniks/Mojobot/assets/91319956/e1ef1e3c-0544-44f3-a814-200b859a6f9f)
