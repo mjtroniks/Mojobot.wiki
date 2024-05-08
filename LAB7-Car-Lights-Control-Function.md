@@ -12,6 +12,9 @@ This tutorial explains how to control RGB LEDs using MicroPython on the Raspberr
 ## Hardware Connections:
 - Connect the red, green, and blue pins of each RGB LED to PWM pins on the Raspberry Pi Pico.
 - Ensure proper connections with resistors and jumper wires.
+- Connection procedure as in [LAB3: Multiple LEDs PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB3-Multiple-LEDs-PWM)
+
+![LED setup breadboard](https://github.com/mjtroniks/Mojobot/assets/91319956/05a9e78f-a0fe-41a9-b82a-4d3763c9257f)
 
 ## Code Explanation:
 ```python
