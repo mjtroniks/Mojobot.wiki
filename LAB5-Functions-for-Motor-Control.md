@@ -30,47 +30,39 @@ To follow this tutorial, you'll need the following components:
 ## Code Explanation
 
 ```python
-from machine import Pin, PWM
-from time import sleep
-import machine
+# Function Explanation: motors_speed(left_wheel_speed, right_wheel_speed)
 
-# Initialize PWM Pins for Motors
-motor1_pwm_pin = Pin(10)
-motor1_dir_pin = Pin(12, machine.Pin.OUT)
-motor1_pwm = PWM(motor1_pwm_pin)
+# This function controls the speed and direction of two motors connected to a microcontroller.
+# It takes two arguments: left_wheel_speed and right_wheel_speed, representing the desired speed of the left and right motors, respectively.
 
-motor2_pwm_pin = Pin(11)
-motor2_dir_pin = Pin(13, machine.Pin.OUT)
-motor2_pwm = PWM(motor2_pwm_pin)
+# Set direction for Motor 1 based on speed
+if left_wheel_speed > 0:
+    motor1_dir_pin.on()  # If left_wheel_speed is positive, set Motor 1 direction pin high (forward).
+else:
+    motor1_dir_pin.off()  # If left_wheel_speed is zero or negative, set Motor 1 direction pin low (backward).
 
-# Set PWM frequency for motors
-pwm_frequency = 1000
-motor1_pwm.freq(pwm_frequency)
-motor2_pwm.freq(pwm_frequency)
+# Set direction for Motor 2 based on speed
+if right_wheel_speed > 0:
+    motor2_dir_pin.on()  # If right_wheel_speed is positive, set Motor 2 direction pin high (forward).
+else:
+    motor2_dir_pin.off()  # If right_wheel_speed is zero or negative, set Motor 2 direction pin low (backward).
 
-def motors_speed(left_wheel_speed, right_wheel_speed):
-    # Set direction for Motor 1 based on speed
-    if left_wheel_speed > 0:
-        motor1_dir_pin.on()
-    else:
-        motor1_dir_pin.off()
+# Convert speed to PWM duty cycle for Motor 1
+left_wheel_speed = left_wheel_speed if left_wheel_speed > 0 else left_wheel_speed * -1  # Ensure left_wheel_speed is positive
+left_wheel_speed = max(0, min(100, left_wheel_speed))  # Ensure left_wheel_speed is within the range 0-100
+left_wheel_speed = int((left_wheel_speed / 100) * 65535)  # Scale left_wheel_speed to the range 0-65535 (PWM duty cycle)
 
-    # Set direction for Motor 2 based on speed
-    if right_wheel_speed > 0:
-        motor2_dir_pin.on()
-    else:
-        motor2_dir_pin.off()
+# Set the PWM duty cycle for Motor 1
+motor1_pwm.duty_u16(left_wheel_speed)
 
-    # Convert speed to PWM duty cycle
-    left_wheel_speed = left_wheel_speed if left_wheel_speed > 0 else left_wheel_speed * -1
-    left_wheel_speed = max(0, min(100, left_wheel_speed))
-    left_wheel_speed = int((left_wheel_speed / 100) * 65535)
-    motor1_pwm.duty_u16(left_wheel_speed)
+# Convert speed to PWM duty cycle for Motor 2
+right_wheel_speed = right_wheel_speed if right_wheel_speed > 0 else right_wheel_speed * -1  # Ensure right_wheel_speed is positive
+right_wheel_speed = max(0, min(100, right_wheel_speed))  # Ensure right_wheel_speed is within the range 0-100
+right_wheel_speed = int((right_wheel_speed / 100) * 65535)  # Scale right_wheel_speed to the range 0-65535 (PWM duty cycle)
 
-    right_wheel_speed = right_wheel_speed if right_wheel_speed > 0 else right_wheel_speed * -1
-    right_wheel_speed = max(0, min(100, right_wheel_speed))
-    right_wheel_speed = int((right_wheel_speed / 100) * 65535)
-    motor2_pwm.duty_u16(right_wheel_speed)
+# Set the PWM duty cycle for Motor 2
+motor2_pwm.duty_u16(right_wheel_speed)
 
 # Example: Move both motors forward at 30% speed
-motors_speed(30, 30)
+motors_speed(30, 30)  # Call the motors_speed function with left and right wheel speeds both set to 30%.
+
