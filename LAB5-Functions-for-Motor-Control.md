@@ -8,8 +8,9 @@ In this tutorial, we'll learn how to control motors using functions and PWM (Pul
 
 To follow this tutorial, you'll need the following components:
 
-- 2 x 3v DC motors 
-- 3V Motor driver module with two channels (recommended [DC Motor Driver](https://wiki.dfrobot.com/2x1.2A_DC_Motor_Driver__TB6612FNG__SKU__DRI0044)
+- 2 x 3v DC motors (Recommended [Micro Metal Gearmotor](https://thepihut.com/products/micro-metal-gearmotor?variant=34651584593)
+)
+- 3V Motor driver module with two channels (Recommended [DC Motor Driver](https://wiki.dfrobot.com/2x1.2A_DC_Motor_Driver__TB6612FNG__SKU__DRI0044)
 )
 - Jumper wires
 - Raspberry Pi Pico
