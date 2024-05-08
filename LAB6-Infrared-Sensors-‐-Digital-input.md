@@ -1,7 +1,7 @@
 # Line Following Robot Tutorial
 
 ## Introduction:
-This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read digital inputs from line following sensors and control LEDs accordingly. This example demonstrates how to detect digital inputs from sensors and react by lighting up LEDs.
+This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read digital inputs from infrared from sensors and react by lighting up LEDs.
 
 ## Hardware Components:
 - Raspberry Pi Pico
