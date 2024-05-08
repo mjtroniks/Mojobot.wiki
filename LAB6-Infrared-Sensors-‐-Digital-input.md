@@ -15,6 +15,7 @@ This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read d
 - Connect the right LED to pin GP7 and the left LED to pin GP22.
 - Ensure proper connections with resistors and jumper wires.
 ![Double led Infrared_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/7f5f2d25-e98e-42e6-a348-730297746440)
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/ecd33b72-bd7c-4218-8765-106477029f7f)
 
 ## Code Explanation:
 ### Sensor readings
