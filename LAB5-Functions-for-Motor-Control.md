@@ -17,7 +17,7 @@ To follow this tutorial, you'll need the following components:
 
 ## Hardware Connections
 ![Motor diver circuit](https://github.com/mjtroniks/Mojobot/assets/91319956/e1ef1e3c-0544-44f3-a814-200b859a6f9f)
-
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/3a360c9a-624a-458c-8997-f51c0f9a79c1)
 ### Motor 1 Connections:
 
 - **PWM Pin:** Connect the PWM pin of Motor 1 to a PWM-capable pin on your microcontroller. (Pin 10)
