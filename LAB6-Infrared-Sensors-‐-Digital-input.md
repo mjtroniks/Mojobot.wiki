@@ -17,39 +17,40 @@ This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read d
 
 ## Code Explanation:
 ```python
-from machine import Pin
-import utime
+from machine import Pin  # Import the Pin class from the machine module
+import utime  # Import the utime module for time-related functions
 
 # Line following sensors
-left_sensor_pin = Pin(3, Pin.IN)
-right_sensor_pin = Pin(2, Pin.IN)
+left_sensor_pin = Pin(3, Pin.IN)  # Define the left sensor pin as an input pin
+right_sensor_pin = Pin(2, Pin.IN)  # Define the right sensor pin as an input pin
 
 # LEDs
-led_right = Pin(7, Pin.OUT)
-led_left = Pin(22, Pin.OUT)
+led_right = Pin(7, Pin.OUT)  # Define the right LED pin as an output pin
+led_left = Pin(22, Pin.OUT)  # Define the left LED pin as an output pin
 
-while True:
+while True:  # Start an infinite loop
     # Read current sensor states
-    left_sensor = left_sensor_pin.value()
-    right_sensor = right_sensor_pin.value()
+    left_sensor = left_sensor_pin.value()  # Read the value of the left sensor pin
+    right_sensor = right_sensor_pin.value()  # Read the value of the right sensor pin
 
-    # white or reflective surface detected on both sensors, reading 0 on both inputs
+    # White or reflective surface detected on both sensors, reading 0 on both inputs
     if left_sensor == 0 and right_sensor == 0:
-        # print("Left ", left_sensor, "Right ", right_sensor )
-        led_left.off()  # Turn on left LED
-        led_right.off()  # Turn on right LED
-    #right sensor detected a black or non reflective surface reading a 1 and 0 on the left sensor
+        # Turn off both LEDs
+        led_left.off()  # Turn off the left LED
+        led_right.off()  # Turn off the right LED
+    # Right sensor detected a black or non-reflective surface, reading 1 on the right sensor and 0 on the left sensor
     elif left_sensor == 0 and right_sensor == 1:
-
-        led_left.off()  # Turn on left LED
-        led_right.on()
-    #left sensor detected a black or non reflective surface reading a 1 and 0 on the right sensor
+        # Turn on the right LED and turn off the left LED
+        led_left.off()  # Turn off the left LED
+        led_right.on()  # Turn on the right LED
+    # Left sensor detected a black or non-reflective surface, reading 1 on the left sensor and 0 on the right sensor
     elif left_sensor == 1 and right_sensor == 0:
-        # print("Left ",left_sensor,"Right ",right_sensor)
-        led_left.on()  # Turn on left LED
-        led_right.off()
-    #both sensor are on a balck or non reflective surface reading 1 on both sensors
+        # Turn on the left LED and turn off the right LED
+        led_left.on()  # Turn on the left LED
+        led_right.off()  # Turn off the right LED
+    # Both sensors are on a black or non-reflective surface, reading 1 on both sensors
     elif right_sensor == 1 and right_sensor == 1:
-        # print("Left ", left_sensor, "Right ", right_sensor)
-        led_left.on()  # Turn on left LED
-        led_right.on()
+        # Turn on both LEDs
+        led_left.on()  # Turn on the left LED
+        led_right.on()  # Turn on the right LED
+
