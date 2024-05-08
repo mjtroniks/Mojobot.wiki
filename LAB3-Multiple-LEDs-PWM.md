@@ -80,7 +80,7 @@ This circuit utilizes a Raspberry Pi Pico microcontroller to control two sets of
 
 
 ![Double led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/95571ec8-9199-4b4a-a1ed-85f680ac8d14)
-
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/3a360c9a-624a-458c-8997-f51c0f9a79c1)
 
 - **RGB Left (Common Cathode to GND):**
   - Red: Connected to GP22
