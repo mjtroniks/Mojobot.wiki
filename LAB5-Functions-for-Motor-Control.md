@@ -14,17 +14,18 @@ To follow this tutorial, you'll need the following components:
 - Microcontroller (e.g., Arduino, Raspberry Pi, ESP32)
 
 ## Hardware Connections
+![Motor diver circuit](https://github.com/mjtroniks/Mojobot/assets/91319956/e1ef1e3c-0544-44f3-a814-200b859a6f9f)
 
 ### Motor 1 Connections:
 
-- **PWM Pin:** Connect the PWM pin of Motor 1 to a PWM-capable pin on your microcontroller. (e.g., Pin 10)
-- **Direction Pin:** Connect the direction pin of Motor 1 to a digital pin on your microcontroller. (e.g., Pin 12)
+- **PWM Pin:** Connect the PWM pin of Motor 1 to a PWM-capable pin on your microcontroller. (Pin 10)
+- **Direction Pin:** Connect the direction pin of Motor 1 to a digital pin on your microcontroller. (Pin 12)
 - **Power Supply:** Connect the power supply for Motor 1 to a suitable power source.
 
 ### Motor 2 Connections:
 
-- **PWM Pin:** Connect the PWM pin of Motor 2 to another PWM-capable pin on your microcontroller. (e.g., Pin 11)
-- **Direction Pin:** Connect the direction pin of Motor 2 to another digital pin on your microcontroller. (e.g., Pin 13)
+- **PWM Pin:** Connect the PWM pin of Motor 2 to another PWM-capable pin on your microcontroller. (Pin 11)
+- **Direction Pin:** Connect the direction pin of Motor 2 to another digital pin on your microcontroller. (Pin 13)
 - **Power Supply:** Connect the power supply for Motor 2 to the same power source used for Motor 1.
 
 ## Code Explanation
