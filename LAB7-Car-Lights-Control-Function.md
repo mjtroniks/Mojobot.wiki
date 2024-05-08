@@ -14,7 +14,8 @@ This tutorial explains how to control RGB LEDs using MicroPython on the Raspberr
 - Ensure proper connections with resistors and jumper wires.
 - Connection procedure as in [LAB3: Multiple LEDs PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB3-Multiple-LEDs-PWM)
 
-![LED setup breadboard](https://github.com/mjtroniks/Mojobot/assets/91319956/05a9e78f-a0fe-41a9-b82a-4d3763c9257f)
+![Double led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/95571ec8-9199-4b4a-a1ed-85f680ac8d14)
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/3a360c9a-624a-458c-8997-f51c0f9a79c1)
 
 ## Code Explanation:
 ```python
