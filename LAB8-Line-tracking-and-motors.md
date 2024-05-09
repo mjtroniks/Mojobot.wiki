@@ -26,7 +26,6 @@ In this tutorial, we'll learn how to build a line-following robot using a Raspbe
 - **Motor Control:** The `motors_speed` function controls the speed and direction of the motors.
 - **Sensor Reading:** The `get_tracking` function reads the states of the left and right sensors.
 - **Main Loop:**
-  - If both sensors detect a white surface (tracking_state == 0), the robot rotates to find the line.
   - If the left sensor detects black (tracking_state == 1), the robot turns left.
   - If the right sensor detects black (tracking_state == 10), the robot turns right.
   - If both sensors detect black (tracking_state == 11), the robot moves forward.
