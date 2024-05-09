@@ -33,8 +33,9 @@ BLUE  pin20
    2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 22. Repeat the connections using the above diagram describing the LED legs.
 
    
+![Single led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/686b899c-ca14-482c-9779-722ea30011c5)
 
-![Single led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/11c40b5c-a3b7-448c-9fa1-2cf71146719e)
+
 
 3. **Testing the Circuit:**
 
