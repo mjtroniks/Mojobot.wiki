@@ -17,6 +17,10 @@ GREEN pin21
 BLUE  pin20
 
 ![common cathode led](https://github.com/mjtroniks/Mojobot/assets/91319956/b2e0762e-d196-4860-862c-009f3b93c82d)
+## Components:
+- Common cathode RGB diffused LED
+- Raspberry Pico/ Pico W
+- 330 Ohm resistor (Through hole) 
 
 ## Instructions:
 
