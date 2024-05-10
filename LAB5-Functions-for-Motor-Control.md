@@ -16,7 +16,8 @@ To follow this tutorial, you'll need the following components:
 - Raspberry Pi Pico or Pico W
 
 ## Hardware Connections
-![Motor diver circuit](https://github.com/mjtroniks/Mojobot/assets/91319956/e1ef1e3c-0544-44f3-a814-200b859a6f9f)
+![Motor driver circuit mojobot](https://github.com/mjtroniks/Mojobot/assets/91319956/880611ab-2ed4-42da-a94f-c12385785e8f)
+
 ![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/3a360c9a-624a-458c-8997-f51c0f9a79c1)
 ### Motor 1 Connections:
 
