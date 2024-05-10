@@ -66,9 +66,9 @@ from machine import Pin, PWM
 import time
 
 # Define pins for RGB LED
-red_pin = Pin(22, Pin.OUT)
-green_pin = Pin(21, Pin.OUT)
-blue_pin = Pin(20, Pin.OUT)
+red_pin = Pin(7, Pin.OUT)
+green_pin = Pin(8, Pin.OUT)
+blue_pin = Pin(9, Pin.OUT)
 
 # Define PWM objects for smooth intensity control
 red_pwm = PWM(red_pin, freq=1000)    # PWM frequency set to 1000 Hz
