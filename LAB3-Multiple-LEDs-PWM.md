@@ -62,6 +62,11 @@ else:
 ## Overview:
 This circuit utilizes a Raspberry Pi Pico microcontroller to control two sets of RGB LEDs using PWM signals. The PWM signals enable gradual changes in the LED brightness, creating a smooth fading effect. Each set of RGB LEDs consists of three individual LEDs (red, green, and blue) connected in parallel, commonly known as common cathode RGB LEDs.
 
+## Components:
+- 2 x Common cathode RGB diffused LEDs
+- Raspberry Pico/ Pico W
+- 2 x 330 Ohm resistor (Through hole) 
+
 ## Connections:
 ### For RGB Left:
 - **Red LED:** Connect the cathode (-) to Pin 22 (GP22) on the Raspberry Pi Pico, and connect the anode (+) to a 330 ohm resistor, then to a ground (GND) pin on the Raspberry Pi Pico.
