@@ -23,14 +23,12 @@ To follow this tutorial, you'll need the following components:
 
 - **PWM Pin:** Connect the PWM pin of Motor 1 to a PWM-capable pin on your microcontroller. (Pin 10)
 - **Direction Pin:** Connect the direction pin of Motor 1 to a digital pin on your microcontroller. (Pin 12)
-- **Power Supply:** Connect the power supply for Motor 1 to a suitable power source.
-
+- **Motor1 terminal:** Ensure the positive M1+ terminal from the motor driver is connected to the + marked on the motor. The other motor pin unmarked Corresponds to M1- in the motor driver.
 ### Motor 2 Connections:
 
 - **PWM Pin:** Connect the PWM pin of Motor 2 to another PWM-capable pin on your microcontroller. (Pin 11)
 - **Direction Pin:** Connect the direction pin of Motor 2 to another digital pin on your microcontroller. (Pin 13)
-- **Power Supply:** Connect the power supply for Motor 2 to the same power source used for Motor 1.
-
+- **Motor2 terminal:** Ensure the positive M2+ terminal from the motor driver is connected to the + marked on the motor. The other motor pin unmarked Corresponds to M2- in the motor driver.
 ## Code Explanation
 
 ```python
