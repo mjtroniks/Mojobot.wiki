@@ -11,9 +11,10 @@ In this tutorial, we'll learn how to build a line-following robot using a Raspbe
 1. **Infrared Sensors:**
    - Connect the left sensor to pin GP3 and the right sensor to pin GP2 on the Raspberry Pi Pico.
 2. **LEDs:**
-   - Connect left LED to pin GP22 and right LED to pin GP7.
+   - Connect LEDs as in [LAB3: Multiple LEDs PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB3-Multiple-LEDs-PWM)
+
 3. **Power:**
-   - Connect a power source (battery pack or power bank) to the motor driver board.
+   - Connect Raspberry Pico USB cable to PC
 ![line folllowing](https://github.com/mjtroniks/Mojobot/assets/91319956/d44f72e2-8e0d-4169-aff6-ab3fa0f8c0d4)
 
 ![Line following](https://github.com/mjtroniks/Mojobot/assets/91319956/0d6ea19a-af59-4fe6-8a15-785627b8b118)
