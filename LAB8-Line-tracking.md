@@ -13,6 +13,7 @@ In this tutorial, we'll learn how to build a line-following robot using a Raspbe
    - Connect left LED to pin GP22 and right LED to pin GP7.
 3. **Power:**
    - Connect a power source (battery pack or power bank) to the motor driver board.
+![Double led Infrared_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/2ca6b4e2-3faf-47f7-bb3b-2257b3019f46)
 
 ## Understanding the Code:
 - **Import Libraries:** We import necessary libraries such as `machine` and `utime` for GPIO control and timing.
