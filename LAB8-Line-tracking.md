@@ -3,7 +3,7 @@ In this tutorial, we'll learn how to build a line-following robot using a Raspbe
 
 ## Components Needed:
 - Raspberry Pi Pico
-- Infrared line following sensors (2)
+- Line following sensor (Recommended [Sensor](https://thepihut.com/products/move-line-following-board-1))
 - Jumper wires
 
 ## Hardware Connections:
