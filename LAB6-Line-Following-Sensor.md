@@ -1,4 +1,4 @@
-# Line Following Robot Tutorial
+
 
 ## Introduction:
 This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read digital inputs from infrared from sensors and react by lighting up LEDs.
