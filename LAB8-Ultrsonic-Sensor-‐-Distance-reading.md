@@ -5,11 +5,19 @@ This tutorial guides you through measuring distance using an ultrasonic sensor w
 - Raspberry Pi Pico
 - 3V Ultrasonic distance sensor (Using a 5V sensor on the MojobotPico will produce random readings)
 - Jumper wires
+- Breadboard
 
 ## Hardware Connections:
 - Connect the trigger pin of the ultrasonic sensor to pin GP14 (output) on Raspberry Pi Pico.
 - Connect the echo pin of the ultrasonic sensor to pin GP15 (input) on Raspberry Pi Pico.
-- Ensure proper voltage levels and ground connections.
+- Ultrasonic sensor GND to Pico GND 
+- Ultrasonic sensor VCC to 3V3 pin on the pico
+- Power u
+![US](https://github.com/mjtroniks/Mojobot/assets/91319956/6e198899-e3f2-43c0-8391-46ab0bdc50b9)
+sing USB cable
+
+![Ultrasonic circuit_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/b8b544e7-f729-4d93-b9a5-c8e26ca88024)
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/34b92e87-c3ae-4fca-b750-bf784bfd6ced)
 
 ## Code Explanation:
 ```python
