@@ -1,95 +1,43 @@
 ## Introduction:
-In this tutorial, we'll learn how to build a line-following robot using a Raspberry Pi Pico microcontroller. The robot will use infrared sensors to detect lines on the ground and move accordingly. We'll explain the hardware connections, the code functionality, and how the robot operates.
+This tutorial guides you through measuring distance using an ultrasonic sensor with Raspberry Pi Pico. The sensor emits ultrasonic waves and measures the time it takes for the waves to bounce back, allowing you to calculate the distance to objects.
 
-## Components Needed:
+## Hardware Components:
 - Raspberry Pi Pico
-- 3V Line following sensor (Recommended [Sensor](https://thepihut.com/products/move-line-following-board-1))
+- Ultrasonic distance sensor (HC-SR04 or similar)
 - Jumper wires
-- 2 x RGB LEDs
 
 ## Hardware Connections:
-1. **Infrared Sensors:**
-   - Connect the left sensor to pin GP3 and the right sensor to pin GP2 on the Raspberry Pi Pico.
-2. **LEDs:**
-   - Connect LEDs as in [LAB3: Multiple LEDs PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB3-Multiple-LEDs-PWM)
-
-3. **Power:**
-   - Connect Raspberry Pico USB cable to PC
-![line folllowing](https://github.com/mjtroniks/Mojobot/assets/91319956/d44f72e2-8e0d-4169-aff6-ab3fa0f8c0d4)
-
-![Line following](https://github.com/mjtroniks/Mojobot/assets/91319956/0d6ea19a-af59-4fe6-8a15-785627b8b118)
-
-![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/d316dc0b-0911-4141-8325-643303c1d6bf)
-
-## Understanding the Code:
-- **Import Libraries:** We import necessary libraries such as `machine` and `utime` for GPIO control and timing.
-- **Pin Initialization:** We initialize pins for sensors, motors, and LEDs.
-- **Sensor Reading:** The `get_tracking` function reads the states of the left and right sensors.
-- **Main Loop:**
-  - If the left sensor detects black (tracking_state == 1), left LED ON right OFF.
-  - If the right sensor detects black (tracking_state == 10), right LED ON left OFF.
-  - If both sensors detect black (tracking_state == 11), Both LEDS ON.
+- Connect the trigger pin of the ultrasonic sensor to pin GP14 (output) on Raspberry Pi Pico.
+- Connect the echo pin of the ultrasonic sensor to pin GP15 (input) on Raspberry Pi Pico.
+- Ensure proper voltage levels and ground connections.
 
 ## Code Explanation:
 ```python
-from machine import Pin, PWM
-from time import sleep
-import machine
+from machine import Pin, time_pulse_us
+import utime
 
-# Sensor pins
-left_sensor_pin = Pin(3, Pin.IN)
-right_sensor_pin = Pin(2, Pin.IN)
+# Ultrasonic sensor pins
+trigger_pin = Pin(14, Pin.OUT)
+echo_pin = Pin(15, Pin.IN)
 
-# LED pins
-left_led_pin = Pin(22, Pin.OUT)
-right_led_pin = Pin(7, Pin.OUT)
+def measure_distance():
+    # Trigger pulse to start measurement
+    trigger_pin.off()
+    utime.sleep_us(2)
+    trigger_pin.on()
+    utime.sleep_us(10)
+    trigger_pin.off()
 
-blueR = Pin(9, Pin.OUT)
-blueL = Pin(20, Pin.OUT)
+    # Measure the pulse width on the echo pin
+    pulse_width = time_pulse_us(echo_pin, 1, 30000)  # 30ms timeout (max range)
+    
+    # Calculate distance in centimeters
+    distance = pulse_width * 0.034 / 2  # Speed of sound = 0.034 cm/us
 
-
-def get_tracking():
-
-    left = left_sensor_pin.value()
-    right = right_sensor_pin.value()
-
-    if left == 0 and right == 0:
-        return 0
-    elif left == 0 and right == 1:
-        return 1
-    elif left == 1 and right == 0:
-        return 10
-    elif left == 1 and right == 1:
-        return 11
+    return round(distance)
 
 
 while True:
-    tracking_state = get_tracking()
-
-
-    if tracking_state == 0:
-        print("Both sensor on a white reflective surface")
-        left_led_pin.off()
-        right_led_pin.off()  # Turn on right LED
-        blueR.on()
-        blueR.on()
-
-    elif tracking_state == 1:
-        print("Right triggered")
-        motors_speed(30, 5)
-        left_led_pin.off()  # Turn on left LED
-        right_led_pin.on()
-        blueR.off()
-        blueR.off()
-    elif tracking_state == 10:
-        print("Left triggered")
-        left_led_pin.on()
-        right_led_pin.off()  # Turn on right LED
-        blueR.off()
-        blueR.off()
-    elif tracking_state == 11:
-        print("Line detected")
-        left_led_pin.on()  # Turn on left LED
-        right_led_pin.on()
-        blueR.off()
-        blueR.off()
+    distance_cm = measure_distance()
+    print("Distance:", distance_cm, "cm")
+    utime.sleep_ms(100)  # Adjust sleep duration as needed
