@@ -1,5 +1,5 @@
 ## Introduction:
-In this tutorial, we'll learn how to build a line-following robot using a Raspberry Pi Pico microcontroller. The robot will use infrared sensors to detect lines on the ground and move accordingly. We'll explain the hardware connections, the code functionality, and how the robot operates.
+In this tutorial, we'll learn how to use a line-detection sensor for tracking the left and right side of the line using a Raspberry Pi Pico microcontroller. The robot will use infrared sensors to detect lines on the ground and move accordingly to remain within the line. We'll explain the hardware connections, code functionality, and how the robot operates.
 
 ## Components Needed:
 - Raspberry Pi Pico
@@ -9,7 +9,7 @@ In this tutorial, we'll learn how to build a line-following robot using a Raspbe
 
 ## Hardware Connections:
 1. **Infrared Sensors:**
-   - Connect the left sensor to pin GP3 and the right sensor to pin GP2 on the Raspberry Pi Pico.
+   - Connect the left sensor to pin GP3 and the right sensor to pin GP2 on the Raspberry Pi Pico. GND to the Pico GND and VCC to 3V3 on the Pico.
 2. **LEDs:**
    - Connect LEDs as in [LAB3: Multiple LEDs PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB3-Multiple-LEDs-PWM)
 
@@ -26,7 +26,7 @@ In this tutorial, we'll learn how to build a line-following robot using a Raspbe
 - **Pin Initialization:** We initialize pins for sensors, motors, and LEDs.
 - **Sensor Reading:** The `get_tracking` function reads the states of the left and right sensors.
 - **Main Loop:**
-  - If the left sensor detects black (tracking_state == 1), left LED ON right OFF.
+  - If the left sensor detects black (tracking_state == 1), left LED ON right OFF. 
   - If the right sensor detects black (tracking_state == 10), right LED ON left OFF.
   - If both sensors detect black (tracking_state == 11), Both LEDS ON.
 
