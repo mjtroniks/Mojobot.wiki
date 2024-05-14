@@ -1,62 +1,95 @@
-
-
 ## Introduction:
-This tutorial explains how to use MicroPython on the Raspberry Pi Pico to read digital inputs from infrared from sensors and react by lighting up LEDs.
+In this tutorial, we'll learn how to build a line-following robot using a Raspberry Pi Pico microcontroller. The robot will use infrared sensors to detect lines on the ground and move accordingly. We'll explain the hardware connections, the code functionality, and how the robot operates.
 
-## Hardware Components:
+## Components Needed:
 - Raspberry Pi Pico
-- Infrared line following sensors
-- LEDs (2)
-- Resistors
+- 3V Line following sensor (Recommended [Sensor](https://thepihut.com/products/move-line-following-board-1))
 - Jumper wires
+- 2 x RGB LEDs
 
 ## Hardware Connections:
-- Connect the left line following sensor to pin GP3 and the right sensor to pin GP2.
-- Connect the right LED to pin GP7 and the left LED to pin GP22.
-- Ensure proper connections with resistors and jumper wires.
-![Double led Infrared_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/7f5f2d25-e98e-42e6-a348-730297746440)
-![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/ecd33b72-bd7c-4218-8765-106477029f7f)
+1. **Infrared Sensors:**
+   - Connect the left sensor to pin GP3 and the right sensor to pin GP2 on the Raspberry Pi Pico.
+2. **LEDs:**
+   - Connect LEDs as in [LAB3: Multiple LEDs PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB3-Multiple-LEDs-PWM)
+
+3. **Power:**
+   - Connect Raspberry Pico USB cable to PC
+![line folllowing](https://github.com/mjtroniks/Mojobot/assets/91319956/d44f72e2-8e0d-4169-aff6-ab3fa0f8c0d4)
+
+![Line following](https://github.com/mjtroniks/Mojobot/assets/91319956/0d6ea19a-af59-4fe6-8a15-785627b8b118)
+
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/d316dc0b-0911-4141-8325-643303c1d6bf)
+
+## Understanding the Code:
+- **Import Libraries:** We import necessary libraries such as `machine` and `utime` for GPIO control and timing.
+- **Pin Initialization:** We initialize pins for sensors, motors, and LEDs.
+- **Sensor Reading:** The `get_tracking` function reads the states of the left and right sensors.
+- **Main Loop:**
+  - If the left sensor detects black (tracking_state == 1), left LED ON right OFF.
+  - If the right sensor detects black (tracking_state == 10), right LED ON left OFF.
+  - If both sensors detect black (tracking_state == 11), Both LEDS ON.
 
 ## Code Explanation:
-### Sensor readings
-- White or reflective surface reads a 0
-- Black or non reflective surface reads a 1
-
 ```python
-from machine import Pin  # Import the Pin class from the machine module
-import utime  # Import the utime module for time-related functions
+from machine import Pin, PWM
+from time import sleep
+import machine
 
-# Line following sensors
-left_sensor_pin = Pin(3, Pin.IN)  # Define the left sensor pin as an input pin
-right_sensor_pin = Pin(2, Pin.IN)  # Define the right sensor pin as an input pin
+# Sensor pins
+left_sensor_pin = Pin(3, Pin.IN)
+right_sensor_pin = Pin(2, Pin.IN)
 
-# LEDs
-led_right = Pin(7, Pin.OUT)  # Define the right LED pin as an output pin
-led_left = Pin(22, Pin.OUT)  # Define the left LED pin as an output pin
+# LED pins
+left_led_pin = Pin(22, Pin.OUT)
+right_led_pin = Pin(7, Pin.OUT)
 
-while True:  # Start an infinite loop
-    # Read current sensor states
-    left_sensor = left_sensor_pin.value()  # Read the value of the left sensor pin
-    right_sensor = right_sensor_pin.value()  # Read the value of the right sensor pin
+blueR = Pin(9, Pin.OUT)
+blueL = Pin(20, Pin.OUT)
 
-    # White or reflective surface detected on both sensors, reading 0 on both inputs
-    if left_sensor == 0 and right_sensor == 0:
-        # Turn off both LEDs
-        led_left.off()  # Turn off the left LED
-        led_right.off()  # Turn off the right LED
-    # Right sensor detected a black or non-reflective surface, reading 1 on the right sensor and 0 on the left sensor
-    elif left_sensor == 0 and right_sensor == 1:
-        # Turn on the right LED and turn off the left LED
-        led_left.off()  # Turn off the left LED
-        led_right.on()  # Turn on the right LED
-    # Left sensor detected a black or non-reflective surface, reading 1 on the left sensor and 0 on the right sensor
-    elif left_sensor == 1 and right_sensor == 0:
-        # Turn on the left LED and turn off the right LED
-        led_left.on()  # Turn on the left LED
-        led_right.off()  # Turn off the right LED
-    # Both sensors are on a black or non-reflective surface, reading 1 on both sensors
-    elif right_sensor == 1 and right_sensor == 1:
-        # Turn on both LEDs
-        led_left.on()  # Turn on the left LED
-        led_right.on()  # Turn on the right LED
 
+def get_tracking():
+
+    left = left_sensor_pin.value()
+    right = right_sensor_pin.value()
+
+    if left == 0 and right == 0:
+        return 0
+    elif left == 0 and right == 1:
+        return 1
+    elif left == 1 and right == 0:
+        return 10
+    elif left == 1 and right == 1:
+        return 11
+
+
+while True:
+    tracking_state = get_tracking()
+
+
+    if tracking_state == 0:
+        print("Both sensor on a white reflective surface")
+        left_led_pin.off()
+        right_led_pin.off()  # Turn on right LED
+        blueR.on()
+        blueR.on()
+
+    elif tracking_state == 1:
+        print("Right triggered")
+        motors_speed(30, 5)
+        left_led_pin.off()  # Turn on left LED
+        right_led_pin.on()
+        blueR.off()
+        blueR.off()
+    elif tracking_state == 10:
+        print("Left triggered")
+        left_led_pin.on()
+        right_led_pin.off()  # Turn on right LED
+        blueR.off()
+        blueR.off()
+    elif tracking_state == 11:
+        print("Line detected")
+        left_led_pin.on()  # Turn on left LED
+        right_led_pin.on()
+        blueR.off()
+        blueR.off()
