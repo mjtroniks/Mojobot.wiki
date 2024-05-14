@@ -19,6 +19,9 @@ sing USB cable
 ![Ultrasonic circuit_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/b8b544e7-f729-4d93-b9a5-c8e26ca88024)
 ![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/34b92e87-c3ae-4fca-b750-bf784bfd6ced)
 
+## Testing Procedure:
+In order to test it, the user needs to click on the MicroPython tab in PyCharm to open the terminal. Once the terminal is open, the user has to click on the terminal, and once the following symbols appear >>>, press CONTROL D to reset the Raspberry Pi Pico. The program will then start measuring distance.
+
 ## Code Explanation:
 ```python
 from machine import Pin, time_pulse_us
