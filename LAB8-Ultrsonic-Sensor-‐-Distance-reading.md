@@ -3,7 +3,7 @@ This tutorial guides you through measuring distance using an ultrasonic sensor w
 
 ## Hardware Components:
 - Raspberry Pi Pico
-- 3V Ultrasonic distance sensor [Recommended HC-SR04 Ultrasonic Distance Sensor](https://thepihut.com/products/ultrasonic-distance-sensor-3v-or-5v-hc-sr04-compatible)
+- 3V Ultrasonic distance sensor (Recommended [HC-SR04 Ultrasonic Distance Sensor](https://thepihut.com/products/ultrasonic-distance-sensor-3v-or-5v-hc-sr04-compatible))
 
 - Jumper wires
 - Breadboard
