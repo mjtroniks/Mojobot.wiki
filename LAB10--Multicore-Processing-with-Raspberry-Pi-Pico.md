@@ -6,7 +6,7 @@ Each processor core can execute its own set of instructions independently of the
 
 ## Example Explanation
 In this example, we have two LED blinking functions: blink_left_led() and blink_right_led(). We utilize the _thread module to run the blink_right_led() function on the second core while the blink_left_led() function runs on the main core.
-'''Python
+```Python
 import _thread
 import utime
 from machine import Pin
@@ -36,7 +36,7 @@ _thread.start_new_thread(blink_right_led, ())
 
 # Run the left LED blinking function on the main core
 blink_left_led()
-'''
+```
 
 ## Hardware Connections
 
