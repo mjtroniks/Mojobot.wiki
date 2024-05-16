@@ -9,7 +9,7 @@ In this example, we have two LED blinking functions: blink_left_led() and blink_
 
 ##Hardware Connections
 
-- As detailed in 
+- As detailed in [LAB-3-Multiple-LEDs-PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB-3-Multiple-LEDs-PWM)
 
 ## Benefits
 Multicore processing allows us to perform multiple tasks concurrently, improving overall system efficiency and performance. It's especially useful in scenarios where tasks need to be executed simultaneously or in parallel.
