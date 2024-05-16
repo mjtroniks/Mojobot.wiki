@@ -52,3 +52,14 @@ print("Global distance_cm after another_function:", distance_cm)
 
 local_variable_example()
 print("Global distance_cm after local_variable_example:", distance_cm)  # Confirm it hasn't changed
+
+```python
+Initial global distance_cm: 0
+Inside measure_distance, distance_cm: 10
+Global distance_cm after measure_distance: 10
+Inside another_function, distance_cm: 20
+Global distance_cm after another_function: 20
+Inside local_variable_example, local_distance: 5
+Inside local_variable_example, distance_cm: 1
+Global distance_cm after local_variable_example: 20
+
