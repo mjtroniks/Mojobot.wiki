@@ -7,7 +7,7 @@ Each processor core can execute its own set of instructions independently of the
 ## Example Explanation
 In this example, we have two LED blinking functions: blink_left_led() and blink_right_led(). We utilize the _thread module to run the blink_right_led() function on the second core while the blink_left_led() function runs on the main core.
 
-##Hardware Connections
+## Hardware Connections
 
 - As detailed in [LAB-3-Multiple-LEDs-PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB-3-Multiple-LEDs-PWM)
 
