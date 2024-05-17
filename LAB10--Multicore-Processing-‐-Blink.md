@@ -78,7 +78,7 @@ blink_left_led()
    - Open the Thonny IDE on your computer.
 
 5. **Select "Configure Interpreter"**:
-   - In Thonny, navigate to the "Tools" menu and select "Options...".
+
 ![Screenshot (16)](https://github.com/mjtroniks/Mojobot/assets/91319956/eb7ffc8f-99a3-4fdd-825a-431edc20254b)
 
 6. **Select "Target Volume" and Install/Update MicroPython**: 
