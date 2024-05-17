@@ -7,6 +7,23 @@ Each processor core can execute its own set of instructions independently of the
 ## Hardware Connections
 - As detailed in [LAB-3-Multiple-LEDs-PWM](https://github.com/mjtroniks/Mojobot/wiki/LAB-3-Multiple-LEDs-PWM)
 
+## Benefits
+Multicore processing allows us to perform multiple tasks concurrently, improving overall system efficiency and performance. It's especially useful in scenarios where tasks need to be executed simultaneously or in parallel.
+
+## Considerations
+While multicore processing offers benefits, it's essential to manage resources effectively to avoid conflicts and ensure proper synchronization between threads running on different cores.
+
+## Known Issues after Uploading a Multicore Program
+When you encounter issues uploading a new program to the Raspberry Pi Pico after running a program that uses both cores, it's often due to the program currently running on the Pico interfering with the upload process. Here are a few reasons why this might happen and some steps to resolve it:
+
+### Possible Reasons
+1. **Busy State of Both Cores**: When both cores are occupied in an infinite loop, the Pico might not respond properly to the upload command.
+2. **Interference with the Bootloader**: The bootloader may not be able to engage properly if both cores are busy, preventing new code from being uploaded.
+3. **USB Communication Issues**: If the running code is causing frequent interrupts or high CPU usage, it may interfere with the USB communication needed for uploading new firmware.
+
+### Solution to Correct the problem below :)
+
+
 ## Example Explanation
 In this example, we have two LED blinking functions: `blink_left_led()` and `blink_right_led()`. We utilize the `_thread` module to run the `blink_right_led()` function on the second core while the `blink_left_led()` function runs on the main core.
 
@@ -41,8 +58,7 @@ _thread.start_new_thread(blink_right_led, ())
 # Run the left LED blinking function on the main core
 blink_left_led()
 ```
-
-Steps to Resolve
+## Steps to Resolve
 
 1. **Download Flash_nuke.uf2 File**: 
    - First, download the Flash_nuke.uf2 file from [this link](https://github.com/mjtroniks/Mojobot/tree/master/MojobotPico/Troubleshoot).
