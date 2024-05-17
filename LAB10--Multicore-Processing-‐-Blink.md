@@ -24,7 +24,7 @@ When you encounter issues uploading a new program to the Raspberry Pi Pico after
 ### Solution 
 
 - The solution is detailed below
-- This allow us to test threads
+- This solution allow us to test threads
 - Threads can be used if the program is final and does not need frequent uploads
 
 ## Example Explanation
@@ -64,28 +64,31 @@ blink_left_led()
 ## Steps to Resolve
 
 1. **Download Flash_nuke.uf2 File**: 
-   - First, download the Flash_nuke.uf2 file from [this link](https://github.com/mjtroniks/Mojobot/tree/master/MojobotPico/Troubleshoot).
+   - First, download the Flash_nuke.uf2 file from [UF2 File download](https://github.com/mjtroniks/Mojobot/tree/master/MojobotPico/Troubleshoot).
+![Troubleshoot firmware](https://github.com/mjtroniks/Mojobot/assets/91319956/cae267cb-cab2-4329-8bb8-8e50cbae557e)
 
 2. **Start Pico in Boot Mode**: 
-   - Start your Raspberry Pi Pico in Boot mode. This is typically done by holding down the BOOTSEL button while powering on or resetting the Pico.
+   - Start your Raspberry Pi Pico in Boot mode. This is typically done by holding down the BOOTSEL button before connecting the power and after a few seconds of powering the Pico power.
 
 3. **Drag Flash_nuke.uf2 File into Pico**: 
    - Once the Pico is in Boot mode, it will appear as a drive on your computer. Drag the downloaded Flash_nuke.uf2 file into this drive.
+![Drag UF2](https://github.com/mjtroniks/Mojobot/assets/91319956/b12dfe9d-0d6d-4086-a0da-48c177985f22)
 
 4. **Open Thonny and Configure Interpreter**: 
    - Open the Thonny IDE on your computer.
 
 5. **Select "Configure Interpreter"**:
    - In Thonny, navigate to the "Tools" menu and select "Options...".
+![Screenshot (16)](https://github.com/mjtroniks/Mojobot/assets/91319956/eb7ffc8f-99a3-4fdd-825a-431edc20254b)
 
 6. **Select "Target Volume" and Install/Update MicroPython**: 
-   - In the options window, click on "Interpreter" on the left sidebar.
-   - Under "Target volume", select the RP Pico drive.
-   - Click on the "Install/Update MicroPython" button.
+  
+![Thony troubleshoot](https://github.com/mjtroniks/Mojobot/assets/91319956/b46d61fd-b878-491b-9908-ae4c474291ae)
 
 7. **Select Pico Variant and Install**:
    - Thonny will prompt you to select the Pico variant. Choose the appropriate variant for your Pico.
    - Click on "Install" to start the installation process.
+![Install UF2](https://github.com/mjtroniks/Mojobot/assets/91319956/cf6f6640-92d8-425c-a337-779dd52afb7b)
 
 8. **Close and Confirm Configuration Window**:
    - After the installation is complete, close the configuration window.
