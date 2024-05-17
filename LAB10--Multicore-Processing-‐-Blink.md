@@ -21,7 +21,7 @@ When you encounter issues uploading a new program to the Raspberry Pi Pico after
 2. **Interference with the Bootloader**: The bootloader may not be able to engage properly if both cores are busy, preventing new code from being uploaded.
 3. **USB Communication Issues**: If the running code is causing frequent interrupts or high CPU usage, it may interfere with the USB communication needed for uploading new firmware.
 
-### Solution to Correct the problem below :)
+# **### Solution to Correct the problem below :)**
 
 
 ## Example Explanation
