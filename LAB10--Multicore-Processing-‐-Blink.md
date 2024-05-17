@@ -21,8 +21,11 @@ When you encounter issues uploading a new program to the Raspberry Pi Pico after
 2. **Interference with the Bootloader**: The bootloader may not be able to engage properly if both cores are busy, preventing new code from being uploaded.
 3. **USB Communication Issues**: If the running code is causing frequent interrupts or high CPU usage, it may interfere with the USB communication needed for uploading new firmware.
 
-# **### Solution to Correct the problem below :)**
+### Solution 
 
+- The solution is detailed below
+- This allow us to test threads
+- Threads can be used if the program is final and does not need frequent uploads
 
 ## Example Explanation
 In this example, we have two LED blinking functions: `blink_left_led()` and `blink_right_led()`. We utilize the `_thread` module to run the `blink_right_led()` function on the second core while the `blink_left_led()` function runs on the main core.
