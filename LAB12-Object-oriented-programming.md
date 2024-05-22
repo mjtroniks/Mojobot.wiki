@@ -1,10 +1,8 @@
 # Procedural Code
 The original code that we have developed starting from LAB1 defines functions and global variables to control the robot. This method of programming is called Procedural programming. The following structure defines this methods of programming:
 
-## Attributes (data): Pin configurations for sensors, motors, and LEDs.
-Methods (functions): Functions to measure distance, control motor speed, and get tracking sensor values.
-## Object-Oriented Code
-In the object-oriented version, we encapsulate the attributes and methods within a class called LineFollowingRobot. Here’s how we do it:
+- Attributes (data): Pin configurations for sensors, motors, and LEDs.
+- Methods (functions): Functions to measure distance, control motor speed, and get tracking sensor values.
 
 ```Python
 from machine import Pin, PWM, time_pulse_us
@@ -114,6 +112,9 @@ while True:
         tracking_state = get_tracking()
         motors_speed(0,0)  # Turn left
 ```
+## Object-Oriented Code
+
+In the object-oriented version, we encapsulate the attributes and methods within a class called LineFollowingRobot. Here’s how we do it:
 ## Step-by-Step Refactoring
 
 ### Define the Class and Initialize Attributes:
@@ -146,6 +147,7 @@ Before turning the code into a class, it was likely written in a procedural prog
 Using classes introduces the concept of object-oriented programming (OOP). OOP focuses on creating objects that contain both data (attributes) and methods. It promotes the organization of code into logical, reusable units (objects).
 
 ## Theory behind Classes:
+
 - Classes provide a way to bundle data and functionality together. They allow you to model real-world entities and their interactions in a structured manner. Key concepts in OOP include:
 
 - Encapsulation: Bundling data (attributes) and methods that operate on the data into a single unit (class). This hides the internal state of an object and only exposes necessary functionality through methods.
