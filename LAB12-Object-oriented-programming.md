@@ -1,50 +1,184 @@
-## Procedural Code
+# Procedural Code
 The original code that we have developed starting from LAB1 defines functions and global variables to control the robot. This method of programming is called Procedural programming. The following structure defines this methods of programming:
 
-### Attributes (data): Pin configurations for sensors, motors, and LEDs.
+## Attributes (data): Pin configurations for sensors, motors, and LEDs.
 Methods (functions): Functions to measure distance, control motor speed, and get tracking sensor values.
-Object-Oriented Code
+## Object-Oriented Code
 In the object-oriented version, we encapsulate the attributes and methods within a class called LineFollowingRobot. Here’s how we do it:
 
-Step-by-Step Refactoring
-Define the Class and Initialize Attributes:
+## Step-by-Step Refactoring
+
+### Define the Class and Initialize Attributes:
 
 The __init__ method sets up all the pins and configurations as instance attributes.
 Attributes include pins for sensors, motors, and LEDs, as well as PWM settings.
-Define Methods:
+
+### Define Methods:
 
 Methods within the class provide functionality to measure distance, control motor speed, and get tracking sensor values.
 Each method operates on the instance attributes (using self) to perform its tasks.
 Classes in Python:
 In Python, a class is a blueprint for creating objects (instances). It defines the properties (attributes) and behaviors (methods) of objects.
 
-__init__ method:
+### __init__ method:
+
 The __init__ method is a special method in Python classes. It's called the constructor method, and it's automatically invoked when an object of the class is created. It initializes the object's attributes.
 
 In the provided code, the __init__ method initializes the attributes of the LineFollowingRobot class. It sets up pins for sensors, motors, and LEDs.
 
-self parameter:
+### self parameter:
+
 In Python, self is a convention (not a keyword) used to represent the instance of the class. It's similar to this pointer in other object-oriented programming languages.
 
 Within class methods, self is used to access and modify the instance's attributes and methods. When you call a method on an object, Python automatically passes the object itself as the first argument to the method. You name this first parameter self by convention, but it can technically be named anything.
 
-Class vs. Procedural Programming:
+## Class vs. Procedural Programming:
 Before turning the code into a class, it was likely written in a procedural programming style. Procedural programming is a programming paradigm where the program is structured around procedures/functions. It's typically based on functions that operate on data.
 
 Using classes introduces the concept of object-oriented programming (OOP). OOP focuses on creating objects that contain both data (attributes) and methods. It promotes the organization of code into logical, reusable units (objects).
 
-Theory behind Classes:
-Classes provide a way to bundle data and functionality together. They allow you to model real-world entities and their interactions in a structured manner. Key concepts in OOP include:
+## Theory behind Classes:
+- Classes provide a way to bundle data and functionality together. They allow you to model real-world entities and their interactions in a structured manner. Key concepts in OOP include:
 
-Encapsulation: Bundling data (attributes) and methods that operate on the data into a single unit (class). This hides the internal state of an object and only exposes necessary functionality through methods.
+- Encapsulation: Bundling data (attributes) and methods that operate on the data into a single unit (class). This hides the internal state of an object and only exposes necessary functionality through methods.
 
-Inheritance: The ability of a class (subclass) to inherit attributes and methods from another class (superclass). This promotes code reusability and allows for hierarchical classification.
+- Inheritance: The ability of a class (subclass) to inherit attributes and methods from another class (superclass). This promotes code reusability and allows for hierarchical classification.
 
-Polymorphism: The ability to use the same interface for different types of objects. It allows methods to behave differently based on the object they're called on.
+- Polymorphism: The ability to use the same interface for different types of objects. It allows methods to behave differently based on the object they're called on.
 
-Benefits of Classes:
-Modularity: Classes provide a modular structure, making it easier to understand, maintain, and extend code.
-Reusability: Classes promote code reusability by allowing you to create objects with shared attributes and methods.
-Abstraction: Classes abstract away complex implementation details, allowing users to interact with objects at a higher level of abstraction.
-Encapsulation: Classes encapsulate data and methods, preventing unintended modifications and promoting code organization.
+## Benefits of Classes:
+- Modularity: Classes provide a modular structure, making it easier to understand, maintain, and extend code.
+- Reusability: Classes promote code reusability by allowing you to create objects with shared attributes and methods.
+- Abstraction: Classes abstract away complex implementation details, allowing users to interact with objects at a higher level of abstraction.
+ -Encapsulation: Classes encapsulate data and methods, preventing unintended modifications and promoting code organization.
+
 By encapsulating related data and functionality into classes, you can create cleaner, more maintainable code that better models real-world entities and their interactions.
+
+```Python 
+from machine import Pin, PWM, time_pulse_us
+import utime
+
+class LineFollowingRobot:
+    def __init__(self):
+        # Ultrasonic sensor pins
+        self.trigger_pin = Pin(14, Pin.OUT)
+        self.echo_pin = Pin(15, Pin.IN)
+        
+        # Sensor pins
+        self.left_sensor_pin = Pin(3, Pin.IN)
+        self.right_sensor_pin = Pin(2, Pin.IN)
+        
+        # Motor 1 pins
+        self.motor1_pwm_pin = Pin(10)
+        self.motor1_dir_pin = Pin(12, Pin.OUT)
+        self.motor1_pwm = PWM(self.motor1_pwm_pin)
+        
+        # Motor 2 pins
+        self.motor2_pwm_pin = Pin(11)
+        self.motor2_dir_pin = Pin(13, Pin.OUT)
+        self.motor2_pwm = PWM(self.motor2_pwm_pin)
+        
+        # LED pins
+        self.left_led_pin = Pin(22, Pin.OUT)
+        self.right_led_pin = Pin(7, Pin.OUT)
+        self.left_blue_led_pin = Pin(20, Pin.OUT)
+        self.right_blue_led_pin = Pin(9, Pin.OUT)
+        
+        # Set PWM frequency for motors
+        self.pwm_frequency = 1000
+        self.motor1_pwm.freq(self.pwm_frequency)
+        self.motor2_pwm.freq(self.pwm_frequency)
+    
+    def measure_distance(self):
+        # Trigger pulse to start measurement
+        self.trigger_pin.off()
+        utime.sleep_us(2)
+        self.trigger_pin.on()
+        utime.sleep_us(10)
+        self.trigger_pin.off()
+        
+        # Measure the pulse width on the echo pin
+        pulse_width = time_pulse_us(self.echo_pin, 1, 30000)  # 30ms timeout (max range)
+        
+        # Calculate distance in centimeters
+        distance = pulse_width * 0.034 / 2  # Speed of sound = 0.034 cm/us
+        
+        return round(distance)
+    
+    def motors_speed(self, left_wheel_speed, right_wheel_speed):
+        # Control direction
+        self.motor1_dir_pin.value(1 if left_wheel_speed > 0 else 0)
+        self.motor2_dir_pin.value(1 if right_wheel_speed > 0 else 0)
+        
+        # Set PWM duty cycle
+        left_wheel_speed = max(0, min(100, abs(left_wheel_speed)))
+        left_wheel_speed = int((left_wheel_speed / 100) * 65535)
+        self.motor1_pwm.duty_u16(left_wheel_speed)
+        
+        right_wheel_speed = max(0, min(100, abs(right_wheel_speed)))
+        right_wheel_speed = int((right_wheel_speed / 100) * 65535)
+        self.motor2_pwm.duty_u16(right_wheel_speed)
+    
+    def get_tracking(self):
+        left = self.left_sensor_pin.value()
+        right = self.right_sensor_pin.value()
+        
+        if left == 0 and right == 0:
+            return 0
+        elif left == 0 and right == 1:
+            return 1
+        elif left == 1 and right == 0:
+            return 10
+        elif left == 1 and right == 1:
+            return 11
+    
+    def run(self):
+        while True:
+            tracking_state = self.get_tracking()
+            distance_cm = self.measure_distance()
+            
+            if distance_cm > 3:
+                if tracking_state == 0:
+                    timer = utime.ticks_ms()  # Start timer when both sensors detect white
+                    while utime.ticks_diff(utime.ticks_ms(), timer) < 500 and tracking_state == 0:
+                        tracking_state = self.get_tracking()
+                        self.motors_speed(30, -30)  # Rotate in one direction
+                        self.left_led_pin.off()
+                        self.right_led_pin.off()
+                        self.left_blue_led_pin.on()
+                        self.right_blue_led_pin.on()
+                    timer = utime.ticks_ms()
+                    while utime.ticks_diff(utime.ticks_ms(), timer) < 1000 and tracking_state == 0:
+                        tracking_state = self.get_tracking()
+                        self.motors_speed(-30, 30)  # Switch direction
+                        self.left_led_pin.off()
+                        self.right_led_pin.off()
+                        self.left_blue_led_pin.on()
+                        self.right_blue_led_pin.on()
+                
+                elif tracking_state == 10:
+                    tracking_state = self.get_tracking()
+                    self.motors_speed(-30, 30)  # Turn right
+                    self.left_led_pin.off()
+                    self.right_led_pin.on()
+                
+                elif tracking_state == 1:
+                    tracking_state = self.get_tracking()
+                    self.motors_speed(30, -30)  # Turn left
+                    self.left_led_pin.on()
+                    self.right_led_pin.off()
+                
+                elif tracking_state == 11:
+                    tracking_state = self.get_tracking()
+                    self.motors_speed(50, 50)  # Move forward
+                    self.left_led_pin.on()
+                    self.right_led_pin.on()
+            
+            else:
+                tracking_state = self.get_tracking()
+                self.motors_speed(0, 0)  # Stop motors
+
+# Instantiate the robot and run it
+robot = LineFollowingRobot()
+robot.run()
+```
