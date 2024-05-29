@@ -340,7 +340,7 @@ The attributes of the Motors and Sensors classes, such as motor1_pwm or trigger_
 Methods like motors_speed and measure_distance provide controlled access to the class attributes, allowing safe interaction with the motors and sensors.
 Encapsulation in the CarRobot class ensures that the robot's control logic and state are contained within the class, preventing external code from altering the robot's behavior in unpredictable ways.
 
-## Inheritance
+# Inheritance
 
 Inheritance is a key concept in object-oriented programming that allows a class to inherit properties and methods from another class. This promotes code reuse and can simplify the design by establishing a natural hierarchy between classes. Inheritance allows for the creation of subclasses that can have additional functionality or modified behavior while reusing code from the parent class.
 
