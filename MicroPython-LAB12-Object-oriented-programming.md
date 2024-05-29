@@ -301,3 +301,41 @@ car_robot = CarRobot()
 car_robot.run()
 
 ```
+## Modularity
+Definition: Modularity refers to the design principle of breaking down a program into separate, interchangeable components or modules, each responsible for a specific functionality.
+
+### Application in Code:
+
+The code is divided into three classes: Motors, Sensors, and CarRobot.
+Each class encapsulates related functionalities, making the code easier to understand and manage.
+If you need to make changes to the motor control logic, you only need to modify the Motors class without affecting the sensor logic in the Sensors class or the overall robot control logic in the CarRobot class.
+
+## Reusability
+
+Definition: Reusability is the ability to use existing code components in different programs or in different parts of the same program, without modifying the original code.
+
+### Application in Code:
+
+The Motors and Sensors classes are designed to be reusable. You can instantiate these classes in other projects where you need motor control or sensor reading functionalities.
+For example, if you build another robot or a different machine that uses the same types of motors or sensors, you can reuse the Motors and Sensors classes without any changes.
+The CarRobot class can also be extended or reused with modifications specific to different robotic applications.
+
+## Abstraction
+
+Definition: Abstraction involves hiding the complex implementation details and exposing only the necessary parts to the user, allowing them to interact with the system at a higher level.
+
+### Application in Code:
+
+Users of the CarRobot class do not need to understand the low-level details of how the motors or sensors work. They only interact with high-level methods like motors_speed and measure_distance.
+The Motors class abstracts away the PWM and direction control details, providing a simple interface to set motor speeds.
+The Sensors class abstracts away the intricacies of measuring distance with an ultrasonic sensor and reading tracking sensor values, offering straightforward methods for these operations.
+
+## Encapsulation
+
+Definition: Encapsulation is the practice of bundling data (attributes) and methods (functions) that operate on the data into a single unit, usually a class, and restricting access to some of the object's components.
+
+### Application in Code:
+
+The attributes of the Motors and Sensors classes, such as motor1_pwm or trigger_pin, are encapsulated within their respective classes. They are not accessible directly from outside the class, ensuring that they cannot be modified unintentionally.
+Methods like motors_speed and measure_distance provide controlled access to the class attributes, allowing safe interaction with the motors and sensors.
+Encapsulation in the CarRobot class ensures that the robot's control logic and state are contained within the class, preventing external code from altering the robot's behavior in unpredictable ways.
