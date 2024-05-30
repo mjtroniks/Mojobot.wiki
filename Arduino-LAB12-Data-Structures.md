@@ -39,7 +39,7 @@ MotorPins motor1 = {10, 12}; // Create an instance of MotorPins
 int pwmPin = motor1.pwm; // Access the 'pwm' member of motor1
 
 ```
-4. Applying Data Structures in the Robot Program:
+### 4. Applying Data Structures in the Robot Program:
 
 Example Program:
 ```cpp
@@ -167,6 +167,7 @@ void motors_speed(int left_wheel_speed, int right_wheel_speed) {
 ### Code Explanation
 
 Including Libraries:
+
 ```cpp
 #include <Arduino.h>
 
