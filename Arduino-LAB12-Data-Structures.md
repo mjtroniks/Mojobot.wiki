@@ -166,7 +166,7 @@ void motors_speed(int left_wheel_speed, int right_wheel_speed) {
 ```
 ### Code Explanation
 
-Including Libraries:
+### Including Libraries:
 
 ```cpp
 #include <Arduino.h>
@@ -174,7 +174,7 @@ Including Libraries:
 ```
 This line includes the Arduino core library, which provides functions and definitions necessary for Arduino programming.
 
-Defining Functions:
+### Defining Functions:
 
 ```cpp
 int get_tracking();
@@ -185,7 +185,7 @@ void motors_speed(int left_wheel_speed, int right_wheel_speed);
 
 These lines declare three functions that will be defined later in the code. get_tracking() is responsible for obtaining tracking information from line follower sensors, measure_distance() measures the distance using an ultrasonic sensor, and motors_speed() controls the speed and direction of the motors.
 
-Defining Pins:
+### Defining Pins:
 
 ```cpp
 const int trigger_pin = 14;
@@ -196,7 +196,7 @@ const int right_sensor_pin = 2;
 ```
 These constants define the pin numbers for the ultrasonic sensor's trigger and echo pins, as well as the left and right sensors of the line follower.
 
-Defining Motor Pins and Configuration:
+### Defining Motor Pins and Configuration:
 
 ```cpp
 struct MotorPins {
@@ -211,21 +211,21 @@ MotorPins motor_pins = {10, 12, 11, 13};
 ```
 Here, a structure MotorPins is defined to store the pin numbers for controlling the motors' PWM signals and direction. The motor_pins variable of type MotorPins is then initialized with the pin numbers.
 
-Defining LED Pins:
+### Defining LED Pins:
 ```cpp
 int led_pins[] = {22, 7, 20, 9};
 
 ```
 An array led_pins is defined to store the pin numbers for LEDs. Each element of the array corresponds to a specific LED (left, right, left blue, right blue).
 
-PWM Frequency Configuration:
+### PWM Frequency Configuration:
 ```cpp
 const int pwm_frequency = 1000;
 
 ```
 This constant defines the PWM frequency for the motors.
 
-Setup Function:
+### Setup Function:
 ```cpp
 void setup() {
     // Initialization code...
@@ -234,7 +234,7 @@ void setup() {
 ```
 The setup() function is where initialization tasks are performed, such as configuring pin modes, serial communication, and PWM frequency.
 
-Loop Function:
+### Loop Function:
 ```cpp
 void loop() {
     // Main program logic...
