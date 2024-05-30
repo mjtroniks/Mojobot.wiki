@@ -51,25 +51,28 @@ Conditional Statements: Conditional statements are used to check conditions such
 
 Overview:
 
-This circuit utilizes an Arduino to control two sets of RGB LEDs using PWM signals. The PWM signals enable gradual changes in the LED brightness, creating a smooth fading effect. Each set of RGB LEDs consists of three individual LEDs (red, green, and blue) connected in parallel, commonly known as common cathode RGB LEDs.
+This circuit utilizes a Raspberry Pico to control two sets of RGB LEDs using PWM signals. The PWM signals enable gradual changes in the LED brightness, creating a smooth fading effect. Each set of RGB LEDs consists of three individual LEDs (red, green, and blue) connected in parallel, commonly known as common cathode RGB LEDs.
 
 ### Components:
-2 x Common cathode RGB diffused LEDs
-Arduino
-6 x 330 Ohm resistors
-Connections:
+- Raspberry Pico
+- 2 x Common cathode RGB diffused LEDs
+- 6 x 330 Ohm resistors
+
+### Connections:
 
 ### For RGB Left:
-Red LED: Connect the anode (+) to Pin 9 on the Arduino through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Arduino.
-Green LED: Connect the anode (+) to Pin 10 on the Arduino through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Arduino.
-Blue LED: Connect the anode (+) to Pin 11 on the Arduino through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Arduino.
+Red LED: Connect the anode (+) to Pin 22 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+
+Green LED: Connect the anode (+) to Pin 21 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+
+Blue LED: Connect the anode (+) to Pin 20 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
 
 ### For RGB Right:
-Red LED: Connect the anode (+) to Pin 3 on the Arduino through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Arduino.
-Green LED: Connect the anode (+) to Pin 5 on the Arduino through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Arduino.
-Blue LED: Connect the anode (+) to Pin 6 on the Arduino through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Arduino.
+Red LED: Connect the anode (+) to Pin 7 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+Green LED: Connect the anode (+) to Pin 8 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+Blue LED: Connect the anode (+) to Pin 9 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
 ### Notes:
-Ensure proper polarity when connecting the LEDs. The longer lead is the anode (+), which should be connected to the Arduino pins through resistors.
+Ensure proper polarity when connecting the LEDs. The longer lead is the anode (+), which should be connected to the Raspberry Pico pins through resistors.
 Use current-limiting resistors (330 ohms in this case) to prevent damage to the LEDs and the microcontroller.
 Double-check the connections and verify that there are no short circuits before powering up the circuit.
 
@@ -80,15 +83,15 @@ Double-check the connections and verify that there are no short circuits before 
 
 ### RGB Left (Common Cathode to GND):
 
-Red: Connected to Pin 9
-Green: Connected to Pin 10
-Blue: Connected to Pin 11
+Red: Connected to Pin 22
+Green: Connected to Pin 21
+Blue: Connected to Pin 20
 
 ### RGB Right (Common Cathode to GND):
 
-Red: Connected to Pin 3
-Green: Connected to Pin 5
-Blue: Connected to Pin 6
+Red: Connected to Pin 7
+Green: Connected to Pin 8
+Blue: Connected to Pin 9
 
 ### PWM (Pulse Width Modulation) Theory:
 
@@ -99,13 +102,13 @@ PWM is a technique used to control the average voltage or current delivered to a
 // Developer: MJtronics
 // Date: 2024-01-15
 
-const int ledRL = 9; // Red LED for RGB Left
-const int ledGL = 10; // Green LED for RGB Left
-const int ledBL = 11; // Blue LED for RGB Left
+const int ledRL = 22; // Red LED for RGB Left
+const int ledGL = 21; // Green LED for RGB Left
+const int ledBL = 20; // Blue LED for RGB Left
 
-const int ledRR = 3; // Red LED for RGB Right
-const int ledGR = 5; // Green LED for RGB Right
-const int ledBR = 6; // Blue LED for RGB Right
+const int ledRR = 7; // Red LED for RGB Right
+const int ledGR = 8; // Green LED for RGB Right
+const int ledBR = 9; // Blue LED for RGB Right
 
 const int dutyStep = 5; // Step size for changing the duty cycle
 
@@ -153,6 +156,7 @@ In this code, variables are used to control the intensity of each color (red, gr
 ### Defining Pin and PWM Objects:
 
 Three pin constants (ledRL, ledGL, ledBL, ledRR, ledGR, ledBR) are defined to represent the GPIO pins connected to the red, green, and blue channels of the RGB LEDs.
+
 ### Defining Variables for Color Intensity:
 
 Three variables (redIntensity, greenIntensity, blueIntensity) are defined to represent the intensity of each color channel.
