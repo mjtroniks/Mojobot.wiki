@@ -24,6 +24,17 @@ int mapUserInput(int userInput) {
 }
 
 ```
+## Pin Configuration:
+## LEDL (Left LED)
+## - R: GP22
+## - B: GP21
+## - G: GP20
+
+## LEDR (Right LED)
+## - R: GP7
+## - B: GP8
+## - G: GP9
+
 Example 1 (Single LED control)
 ```cpp
 //*****************************
@@ -35,6 +46,7 @@ Example 1 (Single LED control)
 #include <pico/stdlib.h>
 #include <hardware/pwm.h>
 #include <hardware/gpio.h>
+
 
 // Function to map user input (0-255) to PWM range (0-65535)
 int mapUserInput(int userInput) {
