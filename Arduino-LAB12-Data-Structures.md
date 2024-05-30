@@ -1,13 +1,14 @@
-Introduction to Built-in Data Structures in C++
+### Introduction to Built-in Data Structures in C++
 What We'll Cover:
-Introduction to Data Structures
-Arrays
-Structures (Structs)
-Applying Data Structures in the Robot Program
-1. Introduction to Data Structures:
+- Introduction to Data Structures
+- Arrays
+- Structures (Structs)
+### Applying Data Structures in the Robot Program
+
+### 1. Introduction to Data Structures:
 Data structures are fundamental concepts in programming used to organize and manage data efficiently. They provide a way to store and manipulate collections of data elements.
 
-2. Arrays:
+### 2. Arrays:
 - Definition: An array is a collection of elements of the same type stored in contiguous memory locations.
 - Declaration:
 ```cpp
@@ -21,13 +22,15 @@ int myArray[5] = {1, 2, 3, 4, 5}; // Initialize an array with values
 int value = myArray[2]; // Access the third element (index 2) with value 3
 
 ```
-3. Structures (Structs):
+### 3. Structures (Structs):
 Definition: A struct is a composite data type that groups related variables under one name.
 Declaration
 ```cpp
-3. Structures (Structs):
-Definition: A struct is a composite data type that groups related variables under one name.
-Declaration
+struct MotorPins {
+  int pwm;
+  int dir;
+};
+
 ```
 Usage: You can create instances of a struct and access its members using the dot operator (.).
 Example:
@@ -37,6 +40,7 @@ int pwmPin = motor1.pwm; // Access the 'pwm' member of motor1
 
 ```
 4. Applying Data Structures in the Robot Program:
+
 Example Program:
 ```cpp
 #include <Arduino.h>
