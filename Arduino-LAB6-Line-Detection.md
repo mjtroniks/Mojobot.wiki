@@ -32,7 +32,7 @@ In this tutorial, we'll learn how to use a line-detection sensor for tracking th
   - If the right sensor detects black (tracking_state == 10), right LED ON left OFF.
   - If both sensors detect black (tracking_state == 11), Both LEDS ON.
 
-## Code Explanation:
+## Example:
 ```cpp
 #include <Arduino.h>
 
