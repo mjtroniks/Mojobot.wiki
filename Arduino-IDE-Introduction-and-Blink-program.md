@@ -15,9 +15,10 @@
 2. **Add Additional Board URL:**
    - Go to `File > Preferences`.
 
-![Screenshot (1)](https://github.com/mjtroniks/Mojobot/assets/91319956/39d3b395-5568-4fc4-97f9-1a12b298851f)
+![Preferences](https://github.com/mjtroniks/Mojobot/assets/91319956/39d3b395-5568-4fc4-97f9-1a12b298851f)
 
    - In the "Additional Board Manager URLs" field, add the following URL:
+![Pico boards](https://github.com/mjtroniks/Mojobot/assets/91319956/b0dae5cd-97d1-44e0-bf0a-25a1dd9f5325)
      ```
      https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
      ```
@@ -25,6 +26,7 @@
 
 3. **Open the Board Manager:**
    - Go to `Tools > Board > Board Manager`.
+![board select](https://github.com/mjtroniks/Mojobot/assets/91319956/d95eeeca-ff7f-4f64-906d-0f8cab9dbe6c)
 
 4. **Install Raspberry Pi Pico Support:**
    - In the Board Manager window, type "Raspberry Pi Pico" in the search box.
@@ -34,15 +36,21 @@
 
 1. **Select Board:**
    - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
+![Screenshot (4)](https://github.com/mjtroniks/Mojobot/assets/91319956/32dd724a-a380-467a-94e8-634e0d76e4c7)
+![Setup board](https://github.com/mjtroniks/Mojobot/assets/91319956/666e6f76-36f8-455f-9b4e-bf1e4f515c0e)
 
 2. **Select Port:**
+   - Press the Boot button on the Raspberry Pico before connecting the USB cable
+![Pico Boot Select](https://github.com/mjtroniks/Mojobot/assets/91319956/7b7abffb-ca20-47eb-ae3b-e56bce1774a7)
+
    - Connect your Raspberry Pi Pico to your computer using a USB cable.
    - Go to `Tools > Port` and select the port that corresponds to your Raspberry Pi Pico.
 
-## Step 4: Install the Blink Sketch
+## Step 4: Create the Blink Sketch
 
 1. **Open a New Sketch:**
    - Go to `File > New` to create a new sketch.
+   - Go to `File > Save` with name Blink
 
 2. **Write the Blink Code:**
    - Copy and paste the following code into the sketch:
