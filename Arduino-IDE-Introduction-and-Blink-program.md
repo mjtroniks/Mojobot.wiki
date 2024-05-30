@@ -35,16 +35,19 @@
 ## Step 3: Select the Raspberry Pi Pico Board
 
 1. **Select Board:**
-   - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
-![Screenshot (4)](https://github.com/mjtroniks/Mojobot/assets/91319956/32dd724a-a380-467a-94e8-634e0d76e4c7)
-![Setup board](https://github.com/mjtroniks/Mojobot/assets/91319956/666e6f76-36f8-455f-9b4e-bf1e4f515c0e)
-
-2. **Select Port:**
    - Press the Boot button on the Raspberry Pico before connecting the USB cable
 ![Pico Boot Select](https://github.com/mjtroniks/Mojobot/assets/91319956/7b7abffb-ca20-47eb-ae3b-e56bce1774a7)
-
    - Connect your Raspberry Pi Pico to your computer using a USB cable.
+   - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
+![Open board select](https://github.com/mjtroniks/Mojobot/assets/91319956/32dd724a-a380-467a-94e8-634e0d76e4c7)
+
    - Go to `Tools > Port` and select the port that corresponds to your Raspberry Pi Pico.
+![Setup board](https://github.com/mjtroniks/Mojobot/assets/91319956/56a5edf6-0733-4aa1-ac4a-4301204cf832)
+
+
+2. **Select Port:**
+
+
 
 ## Step 4: Create the Blink Sketch
 
