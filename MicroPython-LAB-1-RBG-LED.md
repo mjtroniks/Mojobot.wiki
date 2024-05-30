@@ -53,7 +53,7 @@ BLUE  pin20
 ```python
 led = machine.Pin("LED", machine.Pin.OUT) 
 ```
-### Line of code to blink the RIGHT LEFT LED modify in the example code below (See label next to led on the robot car):
+### Line of code to blink the RIGHT LED, modify in the example code below (See label next to led on the robot car):
 ```python
 led = machine.Pin(22, machine.Pin.OUT) 
 ```
