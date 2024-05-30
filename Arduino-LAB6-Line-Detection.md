@@ -110,21 +110,26 @@ void loop() {
     delay(100); // Adjust the delay as necessary
 }
 ```
-Understanding the Code:
-Library Inclusions and Pin Definitions:
+### Understanding the Code:
 
-#include <Arduino.h> includes the Arduino core library.
-Constants for sensor and LED pins are defined.
-Setup Function:
+- Library Inclusions and Pin Definitions:
 
-Initializes pin modes for sensors and LEDs.
-Initializes serial communication for debugging.
-Sensor Reading:
+  - #include <Arduino.h> includes the Arduino core library.
+  - Constants for sensor and LED pins are defined.
 
-The getTracking function reads the states of the left and right sensors and returns a tracking state based on their values.
-Main Loop:
+- Setup Function:
 
-Reads the tracking state and prints debug information.
-Turns LEDs on or off based on the tracking state.
-Calls a hypothetical motor control function to adjust speed based on sensor readings.
+  - Initializes pin modes for sensors and LEDs.
+  - Initializes serial communication for debugging.
+
+- Sensor Reading:
+
+  - The getTracking function reads the states of the left and right sensors and returns a tracking state based on their values.
+
+- Main Loop:
+
+  - Reads the tracking state and prints debug information.
+  - Turns LEDs on or off based on the tracking state.
+  - Calls a hypothetical motor control function to adjust speed based on sensor readings.
+
 This tutorial demonstrates how to connect and program a line-detection sensor with a Raspberry Pi Pico to track lines and control LEDs accordingly.
