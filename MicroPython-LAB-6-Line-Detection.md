@@ -75,14 +75,14 @@ while True:
         blueR.on()
 
     elif tracking_state == 1:
-        print("Right triggered")
+        print("Left sensor on black surface")
         motors_speed(30, 5)
         left_led_pin.off()  # Turn on left LED
         right_led_pin.on()
         blueR.off()
         blueR.off()
     elif tracking_state == 10:
-        print("Left triggered")
+        print("Right sensor on black surface")
         left_led_pin.on()
         right_led_pin.off()  # Turn on right LED
         blueR.off()
