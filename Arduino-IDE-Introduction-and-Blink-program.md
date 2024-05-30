@@ -14,6 +14,9 @@
 
 2. **Add Additional Board URL:**
    - Go to `File > Preferences`.
+
+![Screenshot (1)](https://github.com/mjtroniks/Mojobot/assets/91319956/39d3b395-5568-4fc4-97f9-1a12b298851f)
+
    - In the "Additional Board Manager URLs" field, add the following URL:
      ```
      https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
