@@ -9,7 +9,7 @@ Indentation makes the code visually organized and easy to understand. It helps d
 Indentation defines the structure of control flow statements such as loops, conditionals, and function definitions. It indicates which lines of code belong to a particular block and which are outside of it.
 
 ## 3. Execution Flow:
-Indentation determines the flow of execution in a program. Code blocks that are indented under a control flow statement are executed as part of that block. Incorrect indentation can lead to logic errors and unexpected behavior.
+Indentation determines the flow of execution in a program. Code blocks that are indented under a control flow statement are executed as part of that block. Incorrect indentation can lead to logic errors and unexpected behaviour.
 
 ## Examples:
 
