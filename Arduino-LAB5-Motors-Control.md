@@ -33,7 +33,7 @@ To follow this tutorial, you'll need the following components:
 - **Direction Pin:** Connect the direction pin of Motor 2 to another digital pin on your microcontroller. (Pin 13)
 - **Motor2 terminal:** Ensure the positive M2+ terminal from the motor driver is connected to the + marked on the motor. The other motor pin unmarked corresponds to M2- in the motor driver.
 
-## Code Explanation
+## Example
 
 ```cpp
 #include <Arduino.h>
@@ -88,3 +88,104 @@ void loop() {
   delay(2000); // Delay for 1 second
 }
 ```
+
+# Code Explanation
+
+## Parts of the Code
+
+### 1. Library Inclusions and Pin Definitions
+
+```cpp
+#include <Arduino.h>
+
+// Define motor pins
+const int motor1PwmPin = 10;
+const int motor1DirPin = 12;
+const int motor2PwmPin = 11;
+const int motor2DirPin = 13;
+
+- #include <Arduino.h>: This line includes the Arduino core library which provides basic functions and types for Arduino programming.
+
+- Pin Definitions: Constants motor1PwmPin, motor1DirPin, motor2PwmPin, and motor2DirPin define the GPIO pins connected to the motor driver's PWM and direction inputs.
+
+### 2. Setup Function
+
+```cpp
+void setup() {
+    pinMode(motor1PwmPin, OUTPUT);
+    pinMode(motor1DirPin, OUTPUT);
+    pinMode(motor2PwmPin, OUTPUT);
+    pinMode(motor2DirPin, OUTPUT);
+    Serial.begin(9600);
+}
+
+```
+- setup(): This function runs once at the beginning of the program.
+
+- Pin Modes: pinMode sets the mode of the defined pins to OUTPUT.
+
+- Serial Communication: Serial.begin(9600) initializes the serial communication at a baud rate of 9600 for debugging.
+
+### 3. Motor Control Function
+```cpp
+void motorsSpeed(int leftWheelSpeed, int rightWheelSpeed) {
+    // Set direction for Motor 1 based on speed
+    if (leftWheelSpeed > 0) {
+        digitalWrite(motor1DirPin, HIGH); // Forward
+    } else {
+        digitalWrite(motor1DirPin, LOW);  // Backward
+    }
+
+    // Set direction for Motor 2 based on speed
+    if (rightWheelSpeed > 0) {
+        digitalWrite(motor2DirPin, HIGH); // Forward
+    } else {
+        digitalWrite(motor2DirPin, LOW);  // Backward
+    }
+
+    // Convert speed to PWM duty cycle (0-255 for Arduino)
+    leftWheelSpeed = abs(leftWheelSpeed); // Ensure positive value
+    leftWheelSpeed = constrain(leftWheelSpeed, 0, 255); // Constrain to 0-255
+
+    rightWheelSpeed = abs(rightWheelSpeed); // Ensure positive value
+    rightWheelSpeed = constrain(rightWheelSpeed, 0, 255); // Constrain to 0-255
+
+    // Set the PWM duty cycle for both motors
+    analogWrite(motor1PwmPin, leftWheelSpeed);
+    analogWrite(motor2PwmPin, rightWheelSpeed);
+}
+
+```
+- motorsSpeed Function: This function controls the speed and direction of the motors.
+
+- Direction Control: digitalWrite sets the motor direction pins based on the sign of the speed value.
+
+- PWM Conversion: abs and constrain ensure the speed values are within the range of 0 to 255.
+
+- PWM Output: analogWrite sets the PWM duty cycle for the motor speed control.
+
+### 4. Main Loop
+```cpp
+void loop() {
+    // Example: Move both motors forward at 30% speed
+    motorsSpeed(77, 77); // 30% of 255 is approximately 77
+    delay(2000); // Run for 2 seconds
+
+    // Example: Move both motors backward at 50% speed
+    motorsSpeed(-128, -128); // 50% of 255 is approximately 128
+    delay(2000); // Run for 2 seconds
+
+    // Example: Stop both motors
+    motorsSpeed(0, 0);
+    delay(2000); // Run for 2 seconds
+}
+
+```
+
+- loop(): This function runs repeatedly in an infinite loop.
+
+- Motor Control Examples: The function motorsSpeed is called with different speed values to demonstrate forward movement, backward movement, and stopping the motors.
+
+- Delays: delay pauses the program for a specified number of milliseconds, allowing the motors to run for a set period.
+
+This detailed breakdown helps you understand how the code works to control motor speed and direction using PWM and functions in C++ for the Raspberry Pi Pico.
