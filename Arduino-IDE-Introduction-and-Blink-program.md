@@ -95,7 +95,7 @@
 ## Additional Notes
 
 - **Port Selection:**
-  - If the port does not appear, try reconnecting the USB cable or restarting the Arduino IDE.
+  - Port will only appear after uploading the sketch 
   - Ensure you have the necessary drivers installed for your operating system.
 
 - **Troubleshooting:**
