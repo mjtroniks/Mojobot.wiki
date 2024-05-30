@@ -24,16 +24,16 @@ int mapUserInput(int userInput) {
 }
 
 ```
-## Pin Configuration:
+### Pin Configuration:
 ## LEDL (Left LED)
-## - R: GP22
-## - B: GP21
-## - G: GP20
+ - R: GP22
+ - B: GP21
+ - G: GP20
 
 ## LEDR (Right LED)
-## - R: GP7
-## - B: GP8
-## - G: GP9
+ - R: GP7
+ - B: GP8
+ - G: GP9
 
 Example 1 (Single LED control)
 ```cpp
