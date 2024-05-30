@@ -61,6 +61,7 @@ This circuit utilizes a Raspberry Pico to control two sets of RGB LEDs using PWM
 ### Connections:
 
 ### For RGB Left:
+
 Red LED: Connect the anode (+) to Pin 22 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
 
 Green LED: Connect the anode (+) to Pin 21 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
@@ -69,8 +70,11 @@ Blue LED: Connect the anode (+) to Pin 20 on the Raspberry Pico through a 330 oh
 
 ### For RGB Right:
 Red LED: Connect the anode (+) to Pin 7 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+
 Green LED: Connect the anode (+) to Pin 8 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+
 Blue LED: Connect the anode (+) to Pin 9 on the Raspberry Pico through a 330 ohm resistor, and connect the cathode (-) to the ground (GND) pin on the Raspberry Pico.
+
 ### Notes:
 Ensure proper polarity when connecting the LEDs. The longer lead is the anode (+), which should be connected to the Raspberry Pico pins through resistors.
 Use current-limiting resistors (330 ohms in this case) to prevent damage to the LEDs and the microcontroller.
