@@ -37,7 +37,9 @@
 1. **Select Board:**
    - Press the Boot button on the Raspberry Pico before connecting the USB cable
 ![Pico Boot Select](https://github.com/mjtroniks/Mojobot/assets/91319956/7b7abffb-ca20-47eb-ae3b-e56bce1774a7)
-   - Connect your Raspberry Pi Pico to your computer using a USB cable  **while holding the BootSel button on the Pico**.
+   - Connect your Raspberry Pi Pico to your computer using a USB cable  **while holding the BootSel button on the Pico**. The Raspberry Pico should appear in a folder explorer as a mass storage device as in the image below.
+![RPI](https://github.com/mjtroniks/Mojobot/assets/91319956/10e45dd8-1569-44d1-a219-31cc19c4c9d5)
+
    - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
 ![Open board select](https://github.com/mjtroniks/Mojobot/assets/91319956/32dd724a-a380-467a-94e8-634e0d76e4c7)
 
