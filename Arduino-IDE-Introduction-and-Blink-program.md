@@ -37,19 +37,14 @@
 1. **Select Board:**
    - Press the Boot button on the Raspberry Pico before connecting the USB cable
 ![Pico Boot Select](https://github.com/mjtroniks/Mojobot/assets/91319956/7b7abffb-ca20-47eb-ae3b-e56bce1774a7)
-   - Connect your Raspberry Pi Pico to your computer using a USB cable # **while holding the BootSel button on the Pico**.
+   - Connect your Raspberry Pi Pico to your computer using a USB cable  **while holding the BootSel button on the Pico**.
    - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
 ![Open board select](https://github.com/mjtroniks/Mojobot/assets/91319956/32dd724a-a380-467a-94e8-634e0d76e4c7)
 
    - Go to `Tools > Port` and select the port that corresponds to your Raspberry Pi Pico.
 ![Setup board](https://github.com/mjtroniks/Mojobot/assets/91319956/56a5edf6-0733-4aa1-ac4a-4301204cf832)
 
-
-2. **Select Port:**
-
-
-
-## Step 4: Create the Blink Sketch
+## Step 3: Create the Blink Sketch
 
 1. **Open a New Sketch:**
    - Go to `File > New` to create a new sketch.
@@ -79,22 +74,22 @@
      }
      ```
 
-## Step 5: Upload the Sketch to Raspberry Pi Pico
+## Step 4: Upload the Sketch to Raspberry Pi Pico
 
 1. **Upload the Code:**
    - Click the "Upload" button (right arrow icon) in the Arduino IDE.
-   - The code will compile and upload to the Raspberry Pi Pico.
+![Upload](https://github.com/mjtroniks/Mojobot/assets/91319956/46984022-d877-4079-902b-073db16c8581)
 
-2. **Monitor the Serial Output:**
-   - If you want to monitor the serial output, you can open the Serial Monitor by going to `Tools > Serial Monitor`.
-   - Set the baud rate to the one specified in your sketch (usually 9600).
+   - The code will compile and upload to the Raspberry Pi Pico.
+![Upload successful](https://github.com/mjtroniks/Mojobot/assets/91319956/12b8306b-a9e5-4934-9e23-74631d7829e1)
 
 ## Step 6: Verify the LED Blink
 
 1. **Check the LED:**
    - After the upload is complete, the onboard LED of the Raspberry Pi Pico should start blinking.
-   - The LED will turn on for one second and then off for one second in an infinite loop.
 
+   - The LED will turn on for one second and then off for one second in an infinite loop.
+[![Screenshot (5)](https://github.com/mjtroniks/Mojobot/assets/91319956/2d5ea12d-c6b4-4eed-b0b7-bd88c9130730)](https://github.com/mjtroniks/Mojobot/assets/91319956/337c32e1-be6a-4129-96bc-3f552dda97c5)
 ## Additional Notes
 
 - **Port Selection:**
