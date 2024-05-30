@@ -12,9 +12,9 @@ In this exercise, we'll be illuminating an RGB LED, which stands for Red, Green,
 Our objective is to power an RGB LED connected to the Raspberry Pi Pico. The RGB LED has four legs, with one for each color (red, green, blue), and a common anode or cathode. 
 The LED we are going to use is called a common cathode this means that the longer leg in the led has to be connected to ground. The other connections  are as following:
 
-RED   pin22
-GREEN pin21
-BLUE  pin20
+RED   pin7
+GREEN pin8
+BLUE  pin9
 
 ![common cathode led](https://github.com/mjtroniks/Mojobot/assets/91319956/b2e0762e-d196-4860-862c-009f3b93c82d)
 ## Components:
@@ -34,7 +34,7 @@ BLUE  pin20
 
    1. Connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Raspberry pico ground to the breadboard ground. All ground connections are represented by a black wire which is a standard in electronics.
 
-   2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 22. Repeat the connections using the above diagram describing the LED legs.
+   2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 7. Repeat the connections using the above diagram describing the LED legs.
 
    
 ![Single led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/686b899c-ca14-482c-9779-722ea30011c5)
@@ -53,7 +53,7 @@ BLUE  pin20
 ```python
 led = machine.Pin("LED", machine.Pin.OUT) 
 ```
-### Line of code to blink the RIGHT LED, modify in the example code below (See label next to led on the robot car):
+### Line of code to blink the RIGHT LED:
 ```python
 led = machine.Pin(22, machine.Pin.OUT) 
 ```
