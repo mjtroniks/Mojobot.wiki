@@ -37,7 +37,7 @@
 1. **Select Board:**
    - Press the Boot button on the Raspberry Pico before connecting the USB cable
 ![Pico Boot Select](https://github.com/mjtroniks/Mojobot/assets/91319956/7b7abffb-ca20-47eb-ae3b-e56bce1774a7)
-   - Connect your Raspberry Pi Pico to your computer using a USB cable.
+   - Connect your Raspberry Pi Pico to your computer using a USB cable ### while holding the BootSel button on the Pico.
    - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
 ![Open board select](https://github.com/mjtroniks/Mojobot/assets/91319956/32dd724a-a380-467a-94e8-634e0d76e4c7)
 
