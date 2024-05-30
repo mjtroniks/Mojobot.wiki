@@ -1,0 +1,93 @@
+# Setting Up Raspberry Pi Pico with Arduino IDE for C++
+
+## Step 1: Install Arduino IDE
+
+1. **Download and Install Arduino IDE:**
+   - Go to the [Arduino IDE download page](https://www.arduino.cc/en/software).
+   - Download the installer for your operating system (Windows, macOS, Linux).
+   - Install the Arduino IDE by following the on-screen instructions.
+
+## Step 2: Add Raspberry Pi Pico to the Board Manager
+
+1. **Open Arduino IDE:**
+   - Launch the Arduino IDE from your applications menu or desktop shortcut.
+
+2. **Add Additional Board URL:**
+   - Go to `File > Preferences`.
+   - In the "Additional Board Manager URLs" field, add the following URL:
+     ```
+     https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+     ```
+   - Click "OK" to save the preferences.
+
+3. **Open the Board Manager:**
+   - Go to `Tools > Board > Board Manager`.
+
+4. **Install Raspberry Pi Pico Support:**
+   - In the Board Manager window, type "Raspberry Pi Pico" in the search box.
+   - Select "Raspberry Pi Pico/RP2040" from the list and click "Install".
+
+## Step 3: Select the Raspberry Pi Pico Board
+
+1. **Select Board:**
+   - Go to `Tools > Board` and select `Raspberry Pi Pico` from the list.
+
+2. **Select Port:**
+   - Connect your Raspberry Pi Pico to your computer using a USB cable.
+   - Go to `Tools > Port` and select the port that corresponds to your Raspberry Pi Pico.
+
+## Step 4: Install the Blink Sketch
+
+1. **Open a New Sketch:**
+   - Go to `File > New` to create a new sketch.
+
+2. **Write the Blink Code:**
+   - Copy and paste the following code into the sketch:
+
+     ```cpp
+     // Define the LED pin
+     const int LED_PIN = 25; // Onboard LED of the Raspberry Pi Pico
+
+     void setup() {
+       // Initialize the LED pin as an output
+       pinMode(LED_PIN, OUTPUT);
+     }
+
+     void loop() {
+       // Turn the LED on
+       digitalWrite(LED_PIN, HIGH);
+       // Wait for a second
+       delay(1000);
+       // Turn the LED off
+       digitalWrite(LED_PIN, LOW);
+       // Wait for a second
+       delay(1000);
+     }
+     ```
+
+## Step 5: Upload the Sketch to Raspberry Pi Pico
+
+1. **Upload the Code:**
+   - Click the "Upload" button (right arrow icon) in the Arduino IDE.
+   - The code will compile and upload to the Raspberry Pi Pico.
+
+2. **Monitor the Serial Output:**
+   - If you want to monitor the serial output, you can open the Serial Monitor by going to `Tools > Serial Monitor`.
+   - Set the baud rate to the one specified in your sketch (usually 9600).
+
+## Step 6: Verify the LED Blink
+
+1. **Check the LED:**
+   - After the upload is complete, the onboard LED of the Raspberry Pi Pico should start blinking.
+   - The LED will turn on for one second and then off for one second in an infinite loop.
+
+## Additional Notes
+
+- **Port Selection:**
+  - If the port does not appear, try reconnecting the USB cable or restarting the Arduino IDE.
+  - Ensure you have the necessary drivers installed for your operating system.
+
+- **Troubleshooting:**
+  - If the upload fails, press the BOOTSEL button on the Raspberry Pi Pico, connect it to your computer while holding the button, and then release the button. This should put the Pico into mass storage mode, making it easier to upload the sketch.
+
+By following these steps, you have set up the Raspberry Pi Pico for C++ development using the Arduino IDE and successfully uploaded a basic blink sketch. This provides a solid foundation for developing more complex projects with the Pico.
