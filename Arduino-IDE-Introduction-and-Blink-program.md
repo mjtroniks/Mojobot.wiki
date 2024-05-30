@@ -46,7 +46,7 @@
    - Go to `Tools > Port` and select the port that corresponds to your Raspberry Pi Pico.
 ![Setup board](https://github.com/mjtroniks/Mojobot/assets/91319956/56a5edf6-0733-4aa1-ac4a-4301204cf832)
 
-## Step 3: Create the Blink Sketch
+## Step 4: Create the Blink Sketch
 
 1. **Open a New Sketch:**
    - Go to `File > New` to create a new sketch.
@@ -80,6 +80,7 @@
 
 1. **Upload the Code:**
    - Click the "Upload" button (right arrow icon) in the Arduino IDE.
+
 ![Upload](https://github.com/mjtroniks/Mojobot/assets/91319956/46984022-d877-4079-902b-073db16c8581)
 
    - The code will compile and upload to the Raspberry Pi Pico.
