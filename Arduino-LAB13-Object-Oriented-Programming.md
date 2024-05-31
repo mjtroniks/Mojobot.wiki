@@ -1,5 +1,17 @@
 In the procedural code version, the program is structured around functions and global variables to control the robot. Let's analyze the procedural code step by step:
-Procedural Programming version
+
+### Procedural Programming Explanation:
+
+Procedures, also known as routines, subroutines, or functions, simply contain a series of computational steps to be carried out. Procedural programming relies on routines or subroutines.
+
+In the provided code:
+
+- Functions like measure_distance(), motors_speed(), get_tracking(), and generate_random_20() encapsulate specific tasks, making the code modular and easier to manage.
+- Procedures (or functions) are called within the loop() function to perform actions based on sensor inputs.
+- The setup and loop structure in Arduino sketches is an example of procedural programming where setup is used to initialize settings, and loop repeatedly executes the main logic.
+
+This approach keeps the code organized and helps in breaking down the problem into smaller, manageable parts, following the procedural programming principles.
+
 ```cpp
 #include <Arduino.h>
 
