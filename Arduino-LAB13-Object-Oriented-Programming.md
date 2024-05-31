@@ -295,6 +295,80 @@ void loop() {
 - Public members: Accessible from outside the class. Here, turnOn() and turnOff() are public methods.
 - Private members: Accessible only within the class. Here, pin is a private member.
 
+Addressing Class members as pointers
+
+1. Without this-> (current code):
+
+```cpp
+LED(int p) {
+    pin = p;
+    pinMode(pin, OUTPUT);
+}
+
+```
+- pin refers directly to the member variable pin of the class.
+- p refers to the parameter passed to the constructor.
+- Since there is no naming conflict, the assignment pin = p; is clear and unambiguous.
+
+2. With this-> (more explicit):
+
+```cpp
+LED(int p) {
+    this->pin = p;
+    pinMode(this->pin, OUTPUT);
+}
+
+```
+
+- this is a pointer to the current object.
+- this->pin explicitly refers to the member variable pin of the class, which can help avoid confusion, especially if the parameter was also named pin (e.g., LED(int pin)).
+Example with this->
+Here's how you can use this-> in the code for clarity, although it's not strictly necessary:
+
+```cpp
+#include <Arduino.h>
+
+// LED class definition
+class LED {
+private:
+    int pin;  // Private member to store the pin number
+
+public:
+    // Constructor to initialize the pin
+    LED(int p) {
+        this->pin = p;  // Using 'this->' for clarity
+        pinMode(this->pin, OUTPUT);  // Using 'this->' for clarity
+    }
+
+    // Public method to turn the LED on
+    void turnOn() {
+        digitalWrite(this->pin, HIGH);  // Using 'this->' for clarity
+    }
+
+    // Public method to turn the LED off
+    void turnOff() {
+        digitalWrite(this->pin, LOW);  // Using 'this->' for clarity
+    }
+};
+
+// Create LED objects for LEDs connected to pin 7 and pin 22
+LED led1(7);
+LED led2(22);
+
+void setup() {
+    // No setup code needed for this example
+}
+
+void loop() {
+    led1.turnOn();    // Turn the first LED on
+    led2.turnOn();    // Turn the second LED on
+    delay(1000);      // Wait for 1 second
+    led1.turnOff();   // Turn the first LED off
+    led2.turnOff();   // Turn the second LED off
+    delay(1000);      // Wait for 1 second
+}
+
+```
 
 ### OOP Version of the Car Program
 In this version, we will create classes to encapsulate the functionality of the sensors, motors, and the robot's behaviour.
