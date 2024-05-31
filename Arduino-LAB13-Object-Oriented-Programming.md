@@ -3,112 +3,159 @@ Procedural Programming version
 ```cpp
 #include <Arduino.h>
 
-const int trigger_pin = 14;
-const int echo_pin = 15;
-const int left_sensor_pin = 3;
-const int right_sensor_pin = 2;
+// Ultrasonic sensor pins
+const int TRIGGER_PIN = 14;
+const int ECHO_PIN = 15;
 
-const int motor1_pwm_pin = 10;
-const int motor1_dir_pin = 12;
-const int motor2_pwm_pin = 11;
-const int motor2_dir_pin = 13;
+// Line follower sensor pins
+const int LEFT_SENSOR_PIN = 3;
+const int RIGHT_SENSOR_PIN = 2;
 
-const int pwm_frequency = 1000;
+// Motor 1 pins
+const int MOTOR1_PWM_PIN = 10;
+const int MOTOR1_DIR_PIN = 12;
+
+// Motor 2 pins
+const int MOTOR2_PWM_PIN = 11;
+const int MOTOR2_DIR_PIN = 13;
+
+// LEDs pins
+const int LED_PIN_LEFT = 22;
+const int LED_PIN_RIGHT = 7;
+const int LED_PIN_LEFT_BLUE = 20;
+const int LED_PIN_RIGHT_BLUE = 9;
+
+// Set PWM frequency for motors
+const int PWM_FREQUENCY = 1000;
+
+// Function to measure distance using ultrasonic sensor
+long measure_distance() {
+    digitalWrite(TRIGGER_PIN, LOW);
+    delayMicroseconds(2);
+    digitalWrite(TRIGGER_PIN, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIGGER_PIN, LOW);
+    long duration = pulseIn(ECHO_PIN, HIGH);
+    long distance_cm = duration * 0.034 / 2;
+    return distance_cm;
+}
+
+// Function to set motor speeds
+void motors_speed(int left_wheel_speed, int right_wheel_speed) {
+    if (left_wheel_speed > 0) {
+    digitalWrite(MOTOR1_DIR_PIN, HIGH);
+  } else {
+    digitalWrite(MOTOR1_DIR_PIN, LOW);
+  }
+
+  if (right_wheel_speed > 0) {
+    digitalWrite(MOTOR2_DIR_PIN, HIGH);
+  } else {
+    digitalWrite(MOTOR2_DIR_PIN, LOW);
+  }
+
+  left_wheel_speed = abs(left_wheel_speed);
+  left_wheel_speed = constrain(left_wheel_speed, 0, 100);
+  int left_pwm_value = map(left_wheel_speed, 0, 100, 0, 255);
+  analogWrite(MOTOR1_PWM_PIN, left_pwm_value);
+
+  right_wheel_speed = abs(right_wheel_speed);
+  right_wheel_speed = constrain(right_wheel_speed, 0, 100);
+  int right_pwm_value = map(right_wheel_speed, 0, 100, 0, 255);
+  analogWrite(MOTOR2_PWM_PIN, right_pwm_value);
+}
+
+// Function to get tracking sensor state
+int get_tracking() {
+    int leftSensor = digitalRead(LEFT_SENSOR_PIN);
+    int rightSensor = digitalRead(RIGHT_SENSOR_PIN);
+
+    if (leftSensor == LOW && rightSensor == LOW) {
+        return 0;
+    } else if (leftSensor == LOW && rightSensor == HIGH) {
+        return 1;
+    } else if (leftSensor == HIGH && rightSensor == LOW) {
+        return 10;
+    } else if (leftSensor == HIGH && rightSensor == HIGH) {
+        return 11;
+    }
+    // Default return statement if none of the conditions are met
+    return -1; // or any other appropriate value
+}
+// Function to generate random value of -20 or 20
+int generate_random_20() {
+    // Seed the random number generator
+    randomSeed(analogRead(0)); // You can use any analog pin for seeding
+
+    // Generate a random value of -20 or 20
+    return random(2) ? -20 : 20;
+}
 
 void setup() {
-  pinMode(trigger_pin, OUTPUT);
-  pinMode(echo_pin, INPUT);
-  pinMode(left_sensor_pin, INPUT);
-  pinMode(right_sensor_pin, INPUT);
+    // Initialize serial communication
+    Serial.begin(115200);
 
-  pinMode(motor1_pwm_pin, OUTPUT);
-  pinMode(motor1_dir_pin, OUTPUT);
-  pinMode(motor2_pwm_pin, OUTPUT);
-  pinMode(motor2_dir_pin, OUTPUT);
+    // Initialize ultrasonic sensor pins
+    pinMode(TRIGGER_PIN, OUTPUT);
+    pinMode(ECHO_PIN, INPUT);
 
-  // Set PWM frequency for motors
-  ledcSetup(0, pwm_frequency, 16);
-  ledcAttachPin(motor1_pwm_pin, 0);
-  ledcAttachPin(motor2_pwm_pin, 1);
-}
+    // Initialize line follower sensor pins
+    pinMode(LEFT_SENSOR_PIN, INPUT);
+    pinMode(RIGHT_SENSOR_PIN, INPUT);
 
-float measureDistance() {
-  digitalWrite(trigger_pin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigger_pin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigger_pin, LOW);
+    // Initialize motor pins
+    pinMode(MOTOR1_PWM_PIN, OUTPUT);
+    pinMode(MOTOR1_DIR_PIN, OUTPUT);
+    pinMode(MOTOR2_PWM_PIN, OUTPUT);
+    pinMode(MOTOR2_DIR_PIN, OUTPUT);
 
-  unsigned long pulse_width = pulseIn(echo_pin, HIGH, 30000);  // 30ms timeout (max range)
-  float distance = pulse_width * 0.034 / 2;  // Speed of sound = 0.034 cm/us
-  return round(distance);
-}
-
-void motorsSpeed(int left_wheel_speed, int right_wheel_speed) {
-  // Control direction
-  digitalWrite(motor1_dir_pin, left_wheel_speed > 0 ? HIGH : LOW);
-  digitalWrite(motor2_dir_pin, right_wheel_speed > 0 ? HIGH : LOW);
-
-  // Set PWM duty cycle
-  int left_speed = constrain(abs(left_wheel_speed), 0, 100);
-  int left_duty_cycle = map(left_speed, 0, 100, 0, 65535);
-  ledcWrite(0, left_duty_cycle);
-
-  int right_speed = constrain(abs(right_wheel_speed), 0, 100);
-  int right_duty_cycle = map(right_speed, 0, 100, 0, 65535);
-  ledcWrite(1, right_duty_cycle);
-}
-
-int getTracking() {
-  int left = digitalRead(left_sensor_pin);
-  int right = digitalRead(right_sensor_pin);
-
-  if (left == LOW && right == LOW) {
-    return 0;
-  } else if (left == LOW && right == HIGH) {
-    return 1;
-  } else if (left == HIGH && right == LOW) {
-    return 10;
-  } else if (left == HIGH && right == HIGH) {
-    return 11;
-  }
-}
-
-int generateRandom20() {
-  return random(2) ? -20 : 20;
+    // Initialize LED pins
+    pinMode(LED_PIN_LEFT, OUTPUT);
+    pinMode(LED_PIN_RIGHT, OUTPUT);
+    pinMode(LED_PIN_LEFT_BLUE, OUTPUT);
+    pinMode(LED_PIN_RIGHT_BLUE, OUTPUT);
 }
 
 void loop() {
-  int tracking_state = getTracking();
-  float distance_cm = measureDistance();
-  delay(10);  // Adjust sleep duration as needed
+    int tracking_state = get_tracking();
+    long distance_cm = measure_distance();
 
-  if (distance_cm > 3) {
-    if (tracking_state == 0) {
-      tracking_state = getTracking();
-      int speed = generateRandom20();
-      motorsSpeed(speed, -speed);  // Turn right
-      delay(200);
-    } else if (tracking_state == 10) {
-      tracking_state = getTracking();
-      motorsSpeed(-30, 30);  // Turn right
-      digitalWrite(left_led_pin, LOW);
-      digitalWrite(right_led_pin, HIGH);  // Turn on right LED
-    } else if (tracking_state == 1) {
-      tracking_state = getTracking();
-      motorsSpeed(30, -30);  // Turn left
-      digitalWrite(left_led_pin, HIGH);  // Turn on left LED
-      digitalWrite(right_led_pin, LOW);
-    } else if (tracking_state == 11) {
-      tracking_state = getTracking();
-      motorsSpeed(50, 50);  // Move forward
-      digitalWrite(left_led_pin, HIGH);  // Turn on left LED
-      digitalWrite(right_led_pin, HIGH);  // Turn on right LED
+    if (distance_cm > 3) {
+        if (tracking_state == 0) {
+            // No line detected
+            // No line detected
+            digitalWrite(LED_PIN_LEFT, LOW);
+            digitalWrite(LED_PIN_RIGHT, LOW);
+            int speed = generate_random_20();
+            motors_speed(speed, -speed);  // Turn right
+            delay(200);
+        }
+        else if (tracking_state == 1) {
+            // Left sensor on line
+            digitalWrite(LED_PIN_LEFT, HIGH);
+            digitalWrite(LED_PIN_RIGHT, LOW);
+            motors_speed(30, -30);  // Turn right
+        }
+        else if (tracking_state == 10) {
+            // Right sensor on line
+            digitalWrite(LED_PIN_LEFT, LOW);
+            digitalWrite(LED_PIN_RIGHT, HIGH);
+            motors_speed(-30, 30);  // Turn left
+        }
+        else if (tracking_state == 11) {
+            // Both sensors on line
+            digitalWrite(LED_PIN_LEFT, HIGH);
+            digitalWrite(LED_PIN_RIGHT, HIGH);
+            motors_speed(30, 30);  // Move forward
+        }
+    } else {
+        // Obstacle detected
+        digitalWrite(LED_PIN_LEFT, HIGH);
+        digitalWrite(LED_PIN_RIGHT, HIGH);
+        motors_speed(0, 0);  // Stop motors
     }
-  } else {
-    tracking_state = getTracking();
-    motorsSpeed(0, 0);  // Turn left
-  }
+
+    delay(100);  // Adjust delay as needed
 }
 
 ```
