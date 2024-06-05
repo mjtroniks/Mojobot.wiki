@@ -20,10 +20,14 @@ Welcome to this tutorial on programming your Raspberry Pi Pico using MakeCode! I
 1. **Name Your Project**: A window will pop up asking you to name your project. You can name it "Blink LED" and then click **Create**.
 
 2. **Select Your Board**: Make sure you have selected the correct board for your project. For the Raspberry Pi Pico, click on the board icon in the bottom left corner and choose **Raspberry Pi Pico** if it is not already selected.
+![Pico](https://github.com/mjtroniks/Mojobot/assets/91319956/0cf1aab7-8e8a-43bc-9821-0544d8380ce2)
 
 ## Creating the Blink Program with Block Code
 
 Now we will create the program to blink an LED. Follow these steps to build the program using block code:
+We will program the microcontroller using the microcontroller map :)
+
+![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/0541ee36-c5de-49c3-8788-c6ed1edaf38a)
 
 1. **Add a Forever Block**:
     - From the **Basic** category in the toolbox (left-hand side), drag the `forever` block into the workspace. This block will run the code inside it over and over again.
