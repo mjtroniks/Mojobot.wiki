@@ -58,7 +58,7 @@ Now we will create the program to blink an LED. Follow these steps to build the 
 5. **Wait for 1 Second Again**:
     - From the **Basic** category, drag another `pause (ms)` block and snap it below the second `digital write pin` block. Set this value to `1000` milliseconds as well.
 
-Your block code should look like this:
+Your block code should look like [the image below](https://makecode.com/_6YVddrVA91aU):
 
 ![makercode blink](https://github.com/mjtroniks/Mojobot/assets/91319956/a962b283-0614-4330-9165-c05bb4133a11)
 
