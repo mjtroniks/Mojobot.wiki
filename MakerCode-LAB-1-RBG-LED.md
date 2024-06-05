@@ -66,18 +66,4 @@ The Raspberry Pi Pico will be powered by the USB port.
 
 Your block code should look like this:
 
-```markdown
-forever(function () {
-    pins.digitalWritePin(DigitalPin.P7, 1)
-    pause(1000)
-    pins.digitalWritePin(DigitalPin.P7, 0)
-    pause(1000)
-    pins.digitalWritePin(DigitalPin.P8, 1)
-    pause(1000)
-    pins.digitalWritePin(DigitalPin.P8, 0)
-    pause(1000)
-    pins.digitalWritePin(DigitalPin.P9, 1)
-    pause(1000)
-    pins.digitalWritePin(DigitalPin.P9, 0)
-    pause(1000)
-})
+[LAB1](https://makecode.com/_f8TLqf42LXLm)
