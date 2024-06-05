@@ -66,4 +66,4 @@ The Raspberry Pi Pico will be powered by the USB port.
 
 Your block code should look like this:
 
-![LAB1](https://makecode.com/_UFKL4AHWP8Kp)
+[LAB1](https://makecode.com/_UFKL4AHWP8Kp)
