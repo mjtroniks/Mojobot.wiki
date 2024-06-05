@@ -13,6 +13,7 @@ Welcome to this tutorial on programming your Raspberry Pi Pico using MakeCode! I
 ## Accessing MakeCode
 
 1. Open your web browser and go to [MakeCode for microcontrollers](https://maker.makecode.com/).
+
 ![makercode link](https://github.com/mjtroniks/Mojobot/assets/91319956/3d914324-c58e-42ad-ab01-201608905c2a)
 
 2. You should see the MakeCode homepage. Click on the **New Project** button to start a new project.
