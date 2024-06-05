@@ -69,3 +69,24 @@ Your block code should look like this:
 <div style="position:relative;height:calc(300px + 5em);width:100%;overflow:hidden;">
     <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://maker.makecode.com/---codeembed#pub:_UFKL4AHWP8Kp" allowfullscreen="allowfullscreen" frameborder="0" sandbox="allow-scripts allow-same-origin"></iframe>
 </div>
+
+
+Type a name for your project
+LAB1 RGB LED
+Share Project
+About your project
+Your project is ready! Use the address below to share your projects.
+https://makecode.com/_UFKL4AHWP8Kp
+<div style="position:relative;height:0;padding-bottom:70%;overflow:hidden;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://maker.makecode.com/#pub:_UFKL4AHWP8Kp" frameborder="0" sandbox="allow-popups allow-forms allow-scripts allow-same-origin"></iframe></div>
+
+
+Type a name for your project
+LAB1 RGB LED
+Share Project
+About your project
+Your project is ready! Use the address below to share your projects.
+https://makecode.com/_UFKL4AHWP8Kp
+<div style="position:relative;height:0;padding-bottom:100.0%;overflow:hidden;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://maker.makecode.com/---run?id=_UFKL4AHWP8Kp" allowfullscreen="allowfullscreen" sandbox="allow-popups allow-forms allow-scripts allow-same-origin" frameborder="0"></iframe></div>
+
+
+
