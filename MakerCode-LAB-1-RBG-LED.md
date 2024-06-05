@@ -67,3 +67,4 @@ The Raspberry Pi Pico will be powered by the USB port.
 Your block code should look like this:
 
 [LAB1](https://makecode.com/_UFKL4AHWP8Kp)
+![maker-LAB1-RGB-LED](https://github.com/mjtroniks/Mojobot/assets/91319956/ef593318-0aa3-4425-b9aa-ad6fc28e595d)
