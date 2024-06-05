@@ -64,8 +64,8 @@ The Raspberry Pi Pico will be powered by the USB port.
 
     - Repeat the above steps for the Green (pin 8) and Blue (pin 9) LEDs.
 
-Your block code should look like this:
+Your block code should look like [LAB1](https://makecode.com/_P0JhF23ryLmE):
 
-[LAB1](https://makecode.com/_P0JhF23ryLmE)
+
 ![lab1](https://github.com/mjtroniks/Mojobot/assets/91319956/6c762fc0-88c3-4f6e-aa9b-5fb178d2baea)
 
