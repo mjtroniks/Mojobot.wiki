@@ -39,6 +39,7 @@ Now we will create the program to blink an LED. Follow these steps to build the 
 
 2. **Turn the LED On**:
     - From the **Pins** category, drag the `digital write pin LED to high` block and snap it inside the `forever` block. 
+![maker code pins](https://github.com/mjtroniks/Mojobot/assets/91319956/5f1df7d9-7da6-4d2b-87e3-744ea905e8b6)
 
 ![makercode high](https://github.com/mjtroniks/Mojobot/assets/91319956/799a9bb1-da52-458f-aeb7-10be727f4053)
 
