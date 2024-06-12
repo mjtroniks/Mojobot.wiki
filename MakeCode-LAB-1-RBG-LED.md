@@ -75,7 +75,7 @@ Your block code should look like [LAB1](https://makecode.com/_P0JhF23ryLmE):
 
 A variable is like a storage box where you can keep a piece of information. This information can be a number, a word, or anything else. You can give your storage box a name (like "delay") and use it whenever you need to remember the information stored in it.
 
-### Step-by-Step Guide to Create a Variable in MakeCode
+#### Step-by-Step Guide to Create a Variable in MakeCode
 
 Let's learn how to create a variable named `delay` and set it to `1000` when your program starts.
 
