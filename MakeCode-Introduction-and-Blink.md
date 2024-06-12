@@ -79,6 +79,16 @@ Your block code should look like [the image below](https://makecode.com/_6YVddrV
 
 ![makercode upload](https://github.com/mjtroniks/Mojobot/assets/91319956/43e18588-d3f2-45cc-ad93-5bb7b1707ed3)
 
+### Uploading the Program to Raspberry Pi Pico
+
+1. Once your code is ready, click on the three dots next to the word "Download."
+2. Select "Download" from the dropdown menu. This will download a `.UF2` file to your computer.
+3. Initialize your Raspberry Pi Pico in boot mode as described in [this guide](https://github.com/mjtroniks/Mojobot/wiki/MakeCode-Introduction-and-Blink).
+4. Drag the downloaded `.UF2` file to the Raspberry Pi Pico drive.
+
+#### Important Note
+
+Connecting the Pico directly to MakeCode using the "Connect" function is not reliable and does not always work. Therefore, it is better to download the `.UF2` file and upload it using the instructions from the link provided.
 
 ## Congratulations!
 
