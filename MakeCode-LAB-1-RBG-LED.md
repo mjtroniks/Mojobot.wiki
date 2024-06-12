@@ -69,3 +69,58 @@ Your block code should look like [LAB1](https://makecode.com/_P0JhF23ryLmE):
 
 ![lab1](https://github.com/mjtroniks/Mojobot/assets/91319956/6c762fc0-88c3-4f6e-aa9b-5fb178d2baea)
 
+### 4. Understanding Variables in MakeCode
+
+**What is a Variable?**
+
+A variable is like a storage box where you can keep a piece of information. This information can be a number, a word, or anything else. You can give your storage box a name (like "delay") and use it whenever you need to remember the information stored in it.
+
+### Step-by-Step Guide to Create a Variable in MakeCode
+
+Let's learn how to create a variable named `delay` and set it to `1000` when your program starts.
+
+#### 1. Open MakeCode Editor
+
+First, open the MakeCode editor. You can do this in your web browser by going to the MakeCode website (makecode.microbit.org if you are using a micro:bit, or a similar URL for other platforms).
+
+#### 2. Start a New Project
+
+Click on "New Project" to start a new project. Give your project a name like "Variable Example" and click "Create."
+
+#### 3. Add the 'on start' Block
+
+In the MakeCode editor, you will see different categories of blocks on the left side.
+
+1. Click on the "Basic" category.
+2. Drag the `on start` block to the workspace. This block is where you will place the code that you want to run when your program starts.
+
+#### 4. Create a Variable
+
+1. Look for the "Variables" category in the toolbox on the left side.
+2. Click on "Variables," then click on "Make a Variable."
+3. A window will pop up asking for the name of the new variable. Type `delay` and click "OK."
+
+#### 5. Set the Variable to 1000
+
+Now that you have created the variable, you need to set its value.
+
+1. In the "Variables" category, you will now see a block that says `set delay to 0`.
+2. Drag this block into the `on start` block on your workspace.
+3. You will see a number block (0) attached to it. Click on the number and change it to `1000`.
+
+#### 6. Your Final Code
+
+Your final setup should look like this:
+
+- An `on start` block.
+- Inside the `on start` block, a `set delay to 1000` block.
+
+Here is a summary of what each block does:
+
+- **`on start`**: This block runs the code inside it when the program starts.
+- **`set delay to 1000`**: This block creates a variable named `delay` and sets its value to `1000`.
+
+### Visual Representation
+
+Here's how it should look in the MakeCode editor:
+
