@@ -105,6 +105,16 @@ Your final setup should look like this:
 - Inside the `on start` block, a `set delay to 1000` block.
 - Make sure you replace the delay variable instead of 1000 on the pause blocks pointed by arrows in the image below.
 
+### Uploading the Program to Raspberry Pi Pico
+
+1. Once your code is ready, click on the three dots next to the word "Download."
+2. Select "Download" from the dropdown menu. This will download a `.UF2` file to your computer.
+3. Initialize your Raspberry Pi Pico in boot mode as described in [this guide](https://github.com/mjtroniks/Mojobot/wiki/MakeCode-Introduction-and-Blink).
+#### 7. Drag the downloaded `.UF2` file to the Raspberry Pi Pico drive.
+
+#### Important Note
+
+Connecting the Pico directly to MakeCode using the "Connect" function is not reliable and does not always work. Therefore, it is better to download the `.UF2` file and upload it using the instructions from the link provided.
 
 ### Visual Representation
 
