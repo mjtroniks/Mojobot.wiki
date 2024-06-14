@@ -66,7 +66,9 @@
 
 ## Final Program
 Your final program should look like this:
+
 ![complete program](https://github.com/mjtroniks/Mojobot/assets/91319956/95d7a333-6ce1-4a2e-91b8-359f89e26e50)
+
 
 
 ### Step 7: Upload the Program
