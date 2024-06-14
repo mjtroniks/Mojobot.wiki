@@ -82,6 +82,6 @@ And that's it! You have successfully created and uploaded the LAB 2 Functions pr
 
 ### Challenge
 
-1. Right LED also has green and green colours available in pins 8 and 9. 
+1. Right LED also has green and blue colours available in pins 8 and 9. 
 2. Make these LEDS blink using a similar approach to the example provided 
 3. For pin description refer to the robot specification in the ReadMe file [Robot Pin Description](https://github.com/mjtroniks/Mojobot/blob/master/README.md)
