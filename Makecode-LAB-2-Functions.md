@@ -27,7 +27,7 @@
 ![forever block](https://github.com/mjtroniks/Mojobot/assets/91319956/b83ce2af-6245-4849-ad4f-b19b0d07a9d3)
 ![forever 2](https://github.com/mjtroniks/Mojobot/assets/91319956/b1833a52-faf5-4b71-9eef-23bd19c308e7)
 1. From the left menu, click on "LOOPS".
-2. Drag the `forever` block into the workspace (below the `on start` block).
+2. Drag the `forever` block into the workspace (next to the `on start` block).
 
 ### Step 4: Create the Function Right_LED
 ![create a function](https://github.com/mjtroniks/Mojobot/assets/91319956/b19a4731-2b55-4bbb-ab92-b151ec33ca33)
