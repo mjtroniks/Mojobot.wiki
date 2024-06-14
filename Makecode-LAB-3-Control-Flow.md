@@ -72,19 +72,23 @@ Repeat the above steps for the remaining `if` blocks, configuring the pins and d
 - Second `if` block: `P8`, `1`, `1000`, `P8`, `0`
 - Third `if` block: `P9`, `1`, `1000`, `P9`, `0`
 - Fourth `if` block: `P22`, `1`, `1000`, `P22`, `0`
-![Blink leds](https://github.com/mjtroniks/Mojobot/assets/91319956/fdd2a511-ea72-46b9-928d-894d382c9518)
+
+![Blink leds](https://github.com/mjtroniks/Mojobot/assets/91319956/fbf35030-c4e5-4591-bb4c-5e12911ea28a)
+
 
 ### Step 6: Add Console Log Block
 1. From the left menu, click on "Advanced" and then "Console".
 2. Drag the `console log value` block inside the `for index from 0 to 3` block, but outside of all `if` blocks.
-3. Set the va
-![adding the console](https://github.com/mjtroniks/Mojobot/assets/91319956/a2a1b4b1-e278-49de-9887-cae6d0b36957)
-lue to `index`.
-![index to console](https://github.com/mjtroniks/Mojobot/assets/91319956/78821e82-5ab7-48bf-a20d-d63950b51e45)
+3. Set the value to `index`.
+![adding the console](https://github.com/mjtroniks/Mojobot/assets/91319956/581f37ee-65d0-4038-a8e8-78553abd1627)
+
+![index to console](https://github.com/mjtroniks/Mojobot/assets/91319956/996e2ef8-777b-4318-ae80-acc4bed2899f)
+
 
 ## Final Program
 Your final program should look like this:
-![Complete program](https://github.com/mjtroniks/Mojobot/assets/91319956/2fc0ab5d-455b-412d-9d43-c8dc50109a2d)
+
+![Complete program](https://github.com/mjtroniks/Mojobot/assets/91319956/8cbaf4f0-44c5-486e-bd95-70542a767056)
 
 ### Step 7: Upload the Program
 1. Connect your Raspberry Pi Pico to your computer via USB.
