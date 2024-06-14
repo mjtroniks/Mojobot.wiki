@@ -49,6 +49,7 @@
 3. For the third `if` block:
    - Duplicate the first `if` block or repeat the steps above.
    - Change the second `0` to `2`.
+
 ![if2](https://github.com/mjtroniks/Mojobot/assets/91319956/0d38b658-68fc-4777-b639-6922fe1db9cc)
 
 
