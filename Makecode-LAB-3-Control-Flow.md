@@ -43,6 +43,7 @@
 2. For the second `if` block:
    - Duplicate the first `if` block or repeat the steps above.
    - Change the second `0` to `1`.
+
 ![if1](https://github.com/mjtroniks/Mojobot/assets/91319956/4421c718-ff9a-40ad-8b3a-39e5c7f51905)
 
 3. For the third `if` block:
@@ -54,11 +55,13 @@
 4. For the fourth `if` block:
    - Duplicate the first `if` block or repeat the steps above.
    - Change the second `0` to `3`.
+
 ![if3](https://github.com/mjtroniks/Mojobot/assets/91319956/266a7a8c-97c2-4791-bac8-117ed7881c47)
 
 ### Step 5: Add Pin Control Blocks Inside If Statements
 
 We will add the blink code following the similar approach as in [LAB 1 RGB LED](https://github.com/mjtroniks/Mojobot/wiki/MakeCode-LAB-1-RBG-LED)
+
 ![blink 7](https://github.com/mjtroniks/Mojobot/assets/91319956/3bdc094a-b435-407b-9051-b682912ff2e1)
 
 1. From the left menu, click on "Pins".
