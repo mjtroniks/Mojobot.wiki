@@ -12,6 +12,7 @@ An ultrasonic sensor measures distance by sending out a sound wave at a specific
 ### Create a New Project
 1. Click on **New Project** to create a new MakeCode project.
 2. Give your project a name (e.g., "MakeCode LAB 6 Distance Sensor") and click **Create**.
+3. Note that the following steps are simplified for an step by step guide refer to the [LAB 5 Line Tracking](https://github.com/mjtroniks/Mojobot/wiki/MakeCode-LAB-5-Line-Tracking)
 
 ### Adding Code Blocks
 
@@ -20,12 +21,20 @@ An ultrasonic sensor measures distance by sending out a sound wave at a specific
 2. Click on "Make a Function".
 3. Name the function `get_distance` and click **Done** to add the function to the workspace.
 
+![create function](https://github.com/mjtroniks/Mojobot/assets/91319956/cc59601a-b7ac-42b5-81fc-7848a2c9b22c)
+
 ### Step 2: Add Digital Write and Wait Blocks
 1. From the left menu, click on "Advanced", then "Pins".
 2. Drag a `digital write pin P0 to 0` block into the `get_distance` function block.
 3. Change `P0` to `P14` and `0` to `0` (trigger pin set to low).
+
+![digital1](https://github.com/mjtroniks/Mojobot/assets/91319956/b6f8354f-faee-48b0-855a-7e1169c8e385)
+
 4. From the left menu, click on "Control".
-5. Drag a `wait (us)` block and set it to `2`.
+5. Drag a `wait (us)` block and set it to `2`.(This delay allows the sensor to prepare for a new distance reading)
+
+
+
 6. From the left menu, click on "Advanced", then "Pins".
 7. Drag another `digital write pin P0 to 0` block into the `get_distance` function block.
 8. Change `P0` to `P14` and `0` to `1` (trigger pin set to high).
