@@ -180,13 +180,51 @@ Your final program should look like this:
 2. Click on the "Download" button in the MakeCode editor.
 3. Drag and drop the downloaded .uf2 file to the Raspberry Pi Pico drive that appears on your computer.
 
+### Connecting the Robot to test the program on Console
+
+1. Click on the 3 dots next to the Download button and Click o Connect device
+
+![testting1](https://github.com/mjtroniks/Mojobot/assets/91319956/3eae67b9-0bdd-4355-82a4-07c606a41fdb)
+![Screenshot (22)](https://github.com/mjtroniks/Mojobot/assets/91319956/1a8fb2a3-3d37-42ec-ae9a-a9a5ce499796)
+
+2. Click on Connect device
+
+![testing2](https://github.com/mjtroniks/Mojobot/assets/91319956/8cf77913-c758-4824-a11d-2d1b1a7cc50d)
+
+3. Pair the device and connect
+
+![testing3](https://github.com/mjtroniks/Mojobot/assets/91319956/ced4c186-b5bc-4efc-a12d-32fac356233d)
+
+4. Device connecting (If connect fails try another USB port)
+
+![Screenshot (24)](https://github.com/mjtroniks/Mojobot/assets/91319956/063838c0-c80a-44ee-93c3-46e394ff6da2)
+
+5. Device Connected
+
+![testing4](https://github.com/mjtroniks/Mojobot/assets/91319956/203bb6de-c257-4a20-aabe-d9623e3e45b0)
+
+
+6. Two tabs will appear below the microcontroller picture: "show data simulator" and "show data device".
+7. Click on "show data device" to observe the sensor output in the console.
+
+![testing6](https://github.com/mjtroniks/Mojobot/assets/91319956/96632d13-e4ef-45ed-91d4-3cfc980ce5a7)
+![testing7](https://github.com/mjtroniks/Mojobot/assets/91319956/e3aafb68-5a20-4084-95ce-c79f682f775d)
+![testing 8](https://github.com/mjtroniks/Mojobot/assets/91319956/e71e2aa5-f983-43e8-8f20-b74ed56da6e6)
+
 ### Testing the Program
 
-Connect
-
 1. Touch the sensors to simulate the line tracking.
-2. In the workspace below the microcontroller display near the tool menu, click on play to simulate the output.
-3. Observe the sensor outputs in the console.
-4. Two tabs will appear below the microcontroller picture: "show data simulator" and "show data device".
-5. Click on "show data device" to observe the sensor output in the console.
-6. Observe the outputs in the right and left LEDs. Whenever a sensor is activated, the
+2. Observe the sensor outputs in the console.
+
+![testing6](https://github.com/mjtroniks/Mojobot/assets/91319956/96632d13-e4ef-45ed-91d4-3cfc980ce5a7)
+
+3. Observe the outputs in the right and left LEDs. Whenever a sensor is activated, the lights change as in the table:
+
+| Left Sensor | Right Sensor | Left LED (Pin 21) | Right LED (Pin 8) | Surface Condition             |
+|-------------|--------------|-------------------|-------------------|------------------------       |
+| False       | False        | Low               | Low               | Both on white surface         |
+| False       | True         | Low               | High              | Left on white, Right on black |
+| True        | False        | High              | Low               | Left on black, Right on white |
+| True        | True         | High              | High              | Both on black surface         |
+
+
