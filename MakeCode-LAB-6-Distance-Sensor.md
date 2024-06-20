@@ -154,6 +154,6 @@ Your final program should look like this:
 ### Testing the Program
 1. Place a solid object in front of the ultrasonic sensor and gently move it away.
 2. Observe the distance values in the console.
-3. Refer to the [LAB 5 Line Tracking tutorial](https://github.com/mjtroniks/Mojobot/wiki/MakeCode-LAB-5-Line-Tracking) under the section "Connecting the Robot to test the program on Console" for detailed instructions on displaying the console distance values.
+3. Refer to the [Connecting the Robot to test the program on Console](https://github.com/mjtroniks/Mojobot/wiki/MakeCode-LAB-5-Line-Tracking#connecting-the-robot-to-test-the-program-on-console) for detailed instructions on displaying the console distance values.
 
 And that's it! You have successfully created and uploaded the LAB 6 Distance Sensor program in MakeCode for your Raspberry Pi Pico.
