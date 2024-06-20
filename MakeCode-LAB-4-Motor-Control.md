@@ -16,67 +16,68 @@
 1. From the left menu, click on "Loops".
 2. Drag the `forever` block into the workspace.
 
+![forever block](https://github.com/mjtroniks/Mojobot/assets/91319956/de2e0c21-2e36-43a6-bfb8-93c738560e2c)
+
+
 ### Step 2: Add Digital Write Blocks for Motor Control
 1. From the left menu, click on "Advanced", then "Pins".
 2. Drag a `digital write pin P0 to 0` block into the `forever` block.
-3. Change `P0` to `P13` and `0` to `0` (this controls the direction of Motor 2 to backwards).
+
+![digital block](https://github.com/mjtroniks/Mojobot/assets/91319956/45359dfc-8960-4a27-ad67-d686a8aff358)
+
+3. Change `P0` to `P13` and `LOW` to `LOW` (this controls the direction of Motor 2 to backwards).
+
+![change to pin 13](https://github.com/mjtroniks/Mojobot/assets/91319956/ab450c26-7112-4ddc-8648-e5adf6557449)
+
 4. Drag another `digital write pin P0 to 0` block into the `forever` block.
-5. Change `P0` to `P12` and `0` to `1` (this controls the direction of Motor 1 to forwards).
+5. Change `P0` to `P12` and `LOW` to `HIGH` (this controls the direction of Motor 1 to forwards).
+
+![pin12](https://github.com/mjtroniks/Mojobot/assets/91319956/13e95824-149f-4833-a46c-048cfd0790ca)
+
+
 6. Drag another `digital write pin P0 to 0` block into the `forever` block.
-7. Change `P0` to `P10` and `0` to `1` (this activates Motor 1).
+7. Change `P0` to `P10` and `LOW` to `HIGH` (this activates Motor 1).
+
+![pin10](https://github.com/mjtroniks/Mojobot/assets/91319956/fd8dea82-e97f-44a4-ae39-fe6e05904720)
+
+
 8. Drag another `digital write pin P0 to 0` block into the `forever` block.
-9. Change `P0` to `P11` and `0` to `1` (this activates Motor 2).
+9. Change `P0` to `P11` and `LOW` to `HIGH` (this activates Motor 2).
+
+![pin11](https://github.com/mjtroniks/Mojobot/assets/91319956/e157b4b6-e444-45b6-acef-401f72d84464)
 
 ### Step 3: Add a Delay
-1. From the left menu, click on "Control".
+1. From the left menu, click on "Advanced" then "CONTROL".
 2. Drag the `wait (us)` block into the `forever` block, below the digital write blocks.
+
+![add the delay](https://github.com/mjtroniks/Mojobot/assets/91319956/e1671465-262b-4246-bb72-db87104ecccb)
+
 3. Set the delay to `3000` us.
+
+![set delay](https://github.com/mjtroniks/Mojobot/assets/91319956/f7e65f4b-61ab-42a0-b006-82bea0ea290d)
 
 ### Step 4: Add Digital Write Blocks to Stop Motors
 1. Drag another `digital write pin P0 to 0` block into the `forever` block, below the delay block.
-2. Change `P0` to `P11` and `0` to `0` (this stops Motor 2).
+2. Change `P0` to `P11` and `LOW` to `LOW` (this stops Motor 2).
+
+![pin11 set to low](https://github.com/mjtroniks/Mojobot/assets/91319956/7afb6c39-8a9c-4474-ab9d-287a9b2c99d3)
+
+
 3. Drag another `digital write pin P0 to 0` block into the `forever` block.
-4. Change `P0` to `P10` and `0` to `0` (this stops Motor 1).
+4. Change `P0` to `P10` and `LOW` to `LOW` (this stops Motor 1).
+
+![pin 10 set to low](https://github.com/mjtroniks/Mojobot/assets/91319956/726d07b8-1b49-4d46-a051-387a3ee0d915)
 
 ### Step 5: Add Another Delay
 1. Drag another `wait (us)` block into the `forever` block, below the digital write blocks.
 2. Set the delay to `500` us.
 
+![second delay](https://github.com/mjtroniks/Mojobot/assets/91319956/3baf9112-3bc7-4844-9c0d-c67188c7d2e4)
+
 ## Final Program
 Your final program should look like this:
 
-### forever
-\`\`\`
-+-----------------------------------------+
-| forever                                 |
-|-----------------------------------------|
-| digital write pin P13 to 0              |
-| digital write pin P12 to 1              |
-| digital write pin P10 to 1              |
-| digital write pin P11 to 1              |
-| wait (3000)                             |
-| digital write pin P11 to 0              |
-| digital write pin P10 to 0              |
-| wait (500)                              |
-+-----------------------------------------+
-\`\`\`
-
-### Putting it all together
-
-\`\`\`
-+-----------------------------------------+
-| forever                                 |
-|-----------------------------------------|
-| digital write pin P13 to 0              |
-| digital write pin P12 to 1              |
-| digital write pin P10 to 1              |
-| digital write pin P11 to 1              |
-| wait (3000)                             |
-| digital write pin P11 to 0              |
-| digital write pin P10 to 0              |
-| wait (500)                              |
-+-----------------------------------------+
-\`\`\`
+![final program](https://github.com/mjtroniks/Mojobot/assets/91319956/5d374b6d-c1c0-4af3-8338-a87981ee4a51)
 
 ### Step 6: Upload the Program
 1. Connect your Raspberry Pi Pico to your computer via USB.
@@ -84,11 +85,12 @@ Your final program should look like this:
 3. Drag and drop the downloaded .uf2 file to the Raspberry Pi Pico drive that appears on your computer.
 
 ## Explanation: Pulse Width Modulation (PWM)
+
 Pulse Width Modulation (PWM) is a technique to control the speed of motors by switching the power on and off very quickly. The time the power is on or off determines the motor speed:
 - **High Speed**: 10000 us high and 0 us low
 - **Motor Stops**: 0 us high and 10000 us low
 
-## Suggested Values for Speed Control
+## Suggested Values for Speed Control (This values can be tested for forward and backward, some values might not work for high speed or very low speed if the battery level is low)
 
 | Speed Level     | High Time (us) | Low Time (us) |
 |-----------------|-----------------|---------------|
