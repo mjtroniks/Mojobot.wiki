@@ -43,17 +43,43 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
 
 #### turn_left Function
 1. From the left menu, click on "Advanced", then "Functions".
+
+![func1](https://github.com/mjtroniks/Mojobot/assets/91319956/a8ba5b78-49d9-46c7-a314-d91f8fb6cc72)
+
 2. Click on "Make a Function".
 3. Name the function `turn_left` and click **Done**.
-4. Inside the function, go to "Pins" and add:
+
+![func2](https://github.com/mjtroniks/Mojobot/assets/91319956/23766e47-60d0-4228-9c6d-a3fa1a58c545)
+
+4. Create 2 variables "High_value" and "Low_value"
+5. From "LOOPS" menu insert an "On start" block
+6. Place the two variables "High_value" and "Low_value" and set them to 6000 and 1000 
+
+![create 2 variables](https://github.com/mjtroniks/Mojobot/assets/91319956/8d14285c-5a12-480b-bbfd-5ced2fe21678)
+
+7. Inside the function, go to "Pins" and add:
+
    - `digital write pin P12 to 0`
    - `digital write pin P13 to 1`
    - `digital write pin P10 to 1`
    - `digital write pin P11 to 1`
-   - `wait (us) 3000`
+
+8. From "CONTROL" menu select "Wait for event from 0 to value"
+
+![wait for event](https://github.com/mjtroniks/Mojobot/assets/91319956/1a0321a1-a7b0-4ca4-8adb-f04fe3dcc4f4)
+
+
+9. From "Pins" insert a "pulse in us"" block
+
+![pulse in](https://github.com/mjtroniks/Mojobot/assets/91319956/43c2fbde-618b-41ad-bdcf-fea412896fb9)
+
+10. From the "PINS" menu instert 
+
    - `digital write pin P10 to 0`
    - `digital write pin P11 to 0`
-   - `wait (us) 7000`
+
+
+![digital write and delays rightforward](https://github.com/mjtroniks/Mojobot/assets/91319956/096a3351-d90a-44b0-9e09-9246bfcb57a7)
 
 #### turn_right Function
 1. From the left menu, click on "Advanced", then "Functions".
