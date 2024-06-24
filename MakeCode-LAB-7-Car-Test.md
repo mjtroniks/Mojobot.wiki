@@ -160,18 +160,21 @@ the second condition has to be added below the first condition and within the fi
 
 ![Second if statement](https://github.com/mjtroniks/Mojobot/assets/91319956/3cbab0ba-e853-46fa-8b4e-a35e466dfd43)
 
-![get tracking conditions](https://github.com/mjtroniks/Mojobot/assets/91319956/f9825631-21e4-4820-81f9-df022f2d7231)
-
-
 ### Step 4: Main Loop
 1. Add a `forever` block from the "Loops" menu.
 2. Inside the `forever` block, call the `get_tracking` function.
 3. Add `digital write` blocks to set the initial state of pins P7, P8, P9, P20, P21, and P22 to 0.
 
+![forever block](https://github.com/mjtroniks/Mojobot/assets/91319956/068fb002-41b4-41f6-bae7-eafb587098e5)
+
 ### Step 5: Upload the Program
 1. Connect your Raspberry Pi Pico to your computer via USB.
 2. Click on the "Download" button in the MakeCode editor.
 3. Drag and drop the downloaded .uf2 file to the Raspberry Pi Pico drive that appears on your computer.
+
+### Final Program
+
+Block code for the final program can be accessed on this link [Final Car test code](https://makecode.com/_dk8YfjK0TTCj)
 
 ### Testing the Program
 1. Place the robot on a line track.
