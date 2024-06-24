@@ -176,6 +176,9 @@ the second condition has to be added below the first condition and within the fi
 
 Block code for the final program can be accessed on this link [Final Car test code](https://makecode.com/_dk8YfjK0TTCj)
 
+![final program](https://github.com/mjtroniks/Mojobot/assets/91319956/ff5bd0ac-ba39-4ec8-b81b-587dd28df2be)
+
+
 ### Testing the Program
 1. Place the robot on a line track.
 2. Observe the robot as it tracks the line and adjusts its direction based on the sensor inputs.
