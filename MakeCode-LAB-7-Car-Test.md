@@ -1,3 +1,5 @@
+# LAB 7 Car Test Tutorial for Raspberry Pi Pico
+
 ## Description
 This tutorial guides you through creating a line-tracking car using MakeCode blocks. The robot tracks the line and moves forward, always checking left and right to maintain a straight path. When both sensors detect a white surface, the robot performs two operations using for loops to check left and right directions. The robot adjusts its direction based on sensor inputs to stay on track.
 
@@ -15,20 +17,34 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
 
 ### Adding Code Blocks
 
-### Step 1: Create Functions for Motor Control
+### Step 1: Create Functions for Motor Control - Right_forward and Left_forward allow the car to turn left or right to stay on the line when it detect a white surface.
 
 #### right_forward Function
 1. From the left menu, click on "Advanced", then "Functions".
 2. Click on "Make a Function".
 3. Name the function `right_forward` and click **Done**.
+4. Create 2 variables "High_value" and "Low_value" and set them to 6000 and 1000. To control the car speed PWM
+
+![create 2 variables](https://github.com/mjtroniks/Mojobot/assets/91319956/56f966ed-8eb0-4150-84dd-1faccce8598e)
+
+
 4. Inside the function, go to "Pins" and add:
    - `digital write pin P13 to 1`
    - `digital write pin P11 to 1`
-   - `wait (us) 3000`
-   - `digital write pin P11 to 0`
-   - `wait (us) 7000`
+   - from "CONTROL" insert `wait for event from 0 to `
 
-#### Left_forward Function
+![wait for event](https://github.com/mjtroniks/Mojobot/assets/91319956/ceb42065-d815-4bf6-a895-8f6becc773b7)
+   - from "PINS" instert "Pulse in us", click the + sign and insert the "High_value" variable   
+
+![pulse in](https://github.com/mjtroniks/Mojobot/assets/91319956/d115dd12-d3fa-4171-a871-57d7d4e9348d)
+   
+   - `digital write pin P11 to 0`
+   - from "PINS" instert "Pulse in us", click the + sign and insert the "Low_value" variable 
+
+![func3](https://github.com/mjtroniks/Mojobot/assets/91319956/b6546997-9370-401e-a955-508181b62480)
+
+#### Left_forward Function (Repeat the above steps for left forward)
+
 1. From the left menu, click on "Advanced", then "Functions".
 2. Click on "Make a Function".
 3. Name the function `Left_forward` and click **Done**.
@@ -39,47 +55,26 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
    - `digital write pin P10 to 0`
    - `wait (us) 7000`
 
+![left forward](https://github.com/mjtroniks/Mojobot/assets/91319956/e0343823-034b-495a-8168-78d808864908)
+
 ### Step 2: Create Functions for Turning and Stopping
 
 #### turn_left Function
 1. From the left menu, click on "Advanced", then "Functions".
-
-![func1](https://github.com/mjtroniks/Mojobot/assets/91319956/a8ba5b78-49d9-46c7-a314-d91f8fb6cc72)
-
 2. Click on "Make a Function".
 3. Name the function `turn_left` and click **Done**.
-
-![func2](https://github.com/mjtroniks/Mojobot/assets/91319956/23766e47-60d0-4228-9c6d-a3fa1a58c545)
-
-4. Create 2 variables "High_value" and "Low_value"
-5. From "LOOPS" menu insert an "On start" block
-6. Place the two variables "High_value" and "Low_value" and set them to 6000 and 1000 
-
-![create 2 variables](https://github.com/mjtroniks/Mojobot/assets/91319956/8d14285c-5a12-480b-bbfd-5ced2fe21678)
-
-7. Inside the function, go to "Pins" and add:
-
+4. Inside the function, go to "Pins" and add:
    - `digital write pin P12 to 0`
    - `digital write pin P13 to 1`
    - `digital write pin P10 to 1`
    - `digital write pin P11 to 1`
-
-8. From "CONTROL" menu select "Wait for event from 0 to value"
-
-![wait for event](https://github.com/mjtroniks/Mojobot/assets/91319956/1a0321a1-a7b0-4ca4-8adb-f04fe3dcc4f4)
-
-
-9. From "Pins" insert a "pulse in us"" block
-
-![pulse in](https://github.com/mjtroniks/Mojobot/assets/91319956/43c2fbde-618b-41ad-bdcf-fea412896fb9)
-
-10. From the "PINS" menu instert 
-
+   - From "Control" menu insert `wait (us) 3000`
    - `digital write pin P10 to 0`
    - `digital write pin P11 to 0`
+   - From "Control" menu insert `wait (us) 7000`
 
+![turn left](https://github.com/mjtroniks/Mojobot/assets/91319956/b32f9187-1a1a-4924-b182-b65378453d49)
 
-![digital write and delays rightforward](https://github.com/mjtroniks/Mojobot/assets/91319956/096a3351-d90a-44b0-9e09-9246bfcb57a7)
 
 #### turn_right Function
 1. From the left menu, click on "Advanced", then "Functions".
@@ -95,6 +90,8 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
    - `digital write pin P11 to 0`
    - `wait (us) 7000`
 
+![turn right](https://github.com/mjtroniks/Mojobot/assets/91319956/8be04057-00d7-45b2-a4fa-d5e50854251b)
+
 #### Motors_stop Function
 1. From the left menu, click on "Advanced", then "Functions".
 2. Click on "Make a Function".
@@ -103,10 +100,17 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
    - `digital write pin P10 to 0`
    - `digital write pin P11 to 0`
 
+![stop motors](https://github.com/mjtroniks/Mojobot/assets/91319956/50f4de87-7359-46ce-8417-ef286dac374a)
+
+
 ### Step 3: Create the get_tracking Function
 1. From the left menu, click on "Advanced", then "Functions".
 2. Click on "Make a Function".
 3. Name the function `get_tracking` and click **Done**.
+### Condition when reaching the end of the line and both sensors are on the white surface
+
+![condition false false](https://github.com/mjtroniks/Mojobot/assets/91319956/9878af3e-734a-41cc-a5b6-6ee90b94d374)
+
 4. Inside the function, go to "Variables" and create two variables: `left` and `right`.
 5. Add the following blocks inside the `get_tracking` function:
    - `set left to digital read pin P3`
@@ -125,6 +129,15 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
        - `digital write pin P7 to 0`
        - `digital write pin P22 to 1`
        - If `left = true` and `right = true`, break the loop
+
+### First while condition
+
+![fisrt while](https://github.com/mjtroniks/Mojobot/assets/91319956/fb55b217-acc5-4a97-af14-9afb10d89419)
+
+### Second while condition
+
+the second condition has to be added below the first condition and within the first if statement
+
      - Call `Motors_stop`
      - `pause (ms) 200`
      - Set `elapsed_time` to 0
@@ -144,6 +157,11 @@ This tutorial guides you through creating a line-tracking car using MakeCode blo
    - If `left = true` and `right = true`:
      - Call `Left_forward`
      - Call `right_forward`
+
+![Second if statement](https://github.com/mjtroniks/Mojobot/assets/91319956/3cbab0ba-e853-46fa-8b4e-a35e466dfd43)
+
+![get tracking conditions](https://github.com/mjtroniks/Mojobot/assets/91319956/f9825631-21e4-4820-81f9-df022f2d7231)
+
 
 ### Step 4: Main Loop
 1. Add a `forever` block from the "Loops" menu.
