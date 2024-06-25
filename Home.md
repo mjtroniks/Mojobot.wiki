@@ -1,5 +1,7 @@
 # Welcome to the Programming Tutorials
 
+![home wiki](https://github.com/mjtroniks/Mojobot/assets/91319956/8bbaa915-f7d5-49f8-b884-de79fd0e475d)
+
 ## Overview
 
 This repository contains tutorials for three different programming languages, each with its own set of labs and exercises to help you get started and advance your skills.
@@ -9,7 +11,8 @@ This repository contains tutorials for three different programming languages, ea
 ### C++
 Learn the fundamentals of C++ programming, a powerful language used in a variety of applications from game development to system programming. Our tutorials will guide you through basic concepts to advanced topics.
 
-[![C++](images/A_single_image_representing_three_programming_lang.png)](Arduino-IDE-Introduction-and-Blink-program)
+[![C++](https://github.com/mjtroniks/Mojobot/assets/91319956/42e0ab90-2aab-4a37-a76e-9d8f2e2b4cea)
+](Arduino-IDE-Introduction-and-Blink-program)
 
 ### MakeCode
 MakeCode provides an easy way to learn coding through block-based programming. Perfect for beginners, especially younger students, MakeCode makes learning to code fun and accessible.
