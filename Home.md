@@ -1,27 +1,22 @@
 # Welcome to the Programming Tutorials
 
+## [Back to Code Repository](https://github.com/mjtroniks/Mojobot)
+
 ## Overview
 
 This repository contains tutorials for three different programming languages, each with its own set of labs and exercises to help you get started and advance your skills. 
-
-## [Back to Code Repository](https://github.com/mjtroniks/Mojobot)
 
 ## Programming Languages Tutorials
 
 ### [C++](Arduino-IDE-Introduction-and-Blink-program)
 Learn the fundamentals of C++ programming, a powerful language used in a variety of applications from game development to system programming. Our tutorials will guide you through basic concepts to advanced topics.
 
-
-
 ### [MakeCode](MakeCode-Introduction-and-Blink)
 MakeCode provides an easy way to learn coding through block-based programming. Perfect for beginners, especially younger students, MakeCode makes learning to code fun and accessible.
-
 
 ### [Python](MicroPython-Introduction-and-Blink-program)
 
 Python is known for its simplicity and versatility. It's widely used in web development, data analysis, artificial intelligence, and more. Our tutorials cover everything from basic syntax to advanced features.
-
-
 
 ## Labs and Exercises
 
