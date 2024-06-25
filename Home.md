@@ -9,7 +9,7 @@ This repository contains tutorials for three different programming languages, ea
 ### C++
 Learn the fundamentals of C++ programming, a powerful language used in a variety of applications from game development to system programming. Our tutorials will guide you through basic concepts to advanced topics.
 
-[![C++]](Arduino-IDE-Introduction-and-Blink-program)
+[!C++](Arduino-IDE-Introduction-and-Blink-program)
 
 ### MakeCode
 MakeCode provides an easy way to learn coding through block-based programming. Perfect for beginners, especially younger students, MakeCode makes learning to code fun and accessible.
