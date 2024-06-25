@@ -1,8 +1,8 @@
 ## Navigation
 - [Home](Home)
-- [Arduino IDE](#arduino-ide)
-- [MakeCode](#makecode)
-- [MicroPython](#micropython)
+- [Arduino IDE](Arduino-IDE-Introduction-and-Blink-program)
+- [MakeCode](MakeCode-Introduction-and-Blink)
+- [MicroPython](MicroPython-Introduction-and-Blink-program)
 
 ## Arduino IDE
 <details>
