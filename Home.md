@@ -6,15 +6,15 @@ This repository contains tutorials for three different programming languages, ea
 
 ## Programming Languages
 
-### C++
+### [C++](Arduino-IDE-Introduction-and-Blink-program)
 Learn the fundamentals of C++ programming, a powerful language used in a variety of applications from game development to system programming. Our tutorials will guide you through basic concepts to advanced topics.
 
-[C++](Arduino-IDE-Introduction-and-Blink-program)
 
-### MakeCode
+
+### [MakeCode](MakeCode-Introduction-and-Blink)
 MakeCode provides an easy way to learn coding through block-based programming. Perfect for beginners, especially younger students, MakeCode makes learning to code fun and accessible.
 
-[![MakeCode](MakeCode-Introduction-and-Blink)]
+
 
 ### Python
 Python is known for its simplicity and versatility. It's widely used in web development, data analysis, artificial intelligence, and more. Our tutorials cover everything from basic syntax to advanced features.
