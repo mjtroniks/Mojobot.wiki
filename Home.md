@@ -15,11 +15,11 @@ Learn the fundamentals of C++ programming, a powerful language used in a variety
 MakeCode provides an easy way to learn coding through block-based programming. Perfect for beginners, especially younger students, MakeCode makes learning to code fun and accessible.
 
 
+### [Python](MicroPython-Introduction-and-Blink-program)
 
-### Python
 Python is known for its simplicity and versatility. It's widely used in web development, data analysis, artificial intelligence, and more. Our tutorials cover everything from basic syntax to advanced features.
 
-[![Python](MicroPython-Introduction-and-Blink-program)]
+
 
 ## Labs and Exercises
 
