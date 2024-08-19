@@ -1,113 +1,71 @@
-# Creating Your First RGB LED Circuit
+# Creating Your First RGB LED Circuit with Arduino Nano 33 BLE and MicroPython
 
-To embark on creating your first RGB LED circuit, let's delve into understanding the components involved. A circuit serves as a path for electricity to flow, facilitating the conversion of electrical energy into another form. 
+To embark on creating your first RGB LED circuit, let's delve into understanding the components involved. A circuit serves as a path for electricity to flow, facilitating the conversion of electrical energy into another form.
 
 ![Circuit](https://github.com/mjtroniks/Mojobot/assets/91319956/7dd382d1-0213-4ddb-855c-dcc7f4305ab8)
 
-
-In this exercise, we'll be illuminating an RGB LED, which stands for Red, Green, Blue Light Emitting Diode. Unlike a standard LED, an RGB LED can emit light in multiple colors by adjusting the intensity of its red, green, and blue components. 
+In this exercise, we'll be illuminating an RGB LED, which stands for Red, Green, Blue Light Emitting Diode. Unlike a standard LED, an RGB LED can emit light in multiple colors by adjusting the intensity of its red, green, and blue components.
 
 ## What We'll Build
 
-Our objective is to power an RGB LED connected to the Raspberry Pi Pico. The RGB LED has four legs, with one for each color (red, green, blue), and a common anode or cathode. 
-The LED we are going to use is called a common cathode this means that the longer leg in the led has to be connected to ground. The other connections  are as following:
-
-RED   pin7
-GREEN pin8
-BLUE  pin9
+Our objective is to power an RGB LED connected to the Arduino Nano 33 BLE. The RGB LED has four legs, with one for each color (red, green, blue), and a common anode or cathode. 
+The LED we are going to use is called a common cathode, meaning the longer leg in the LED has to be connected to ground. The other connections are as follows:
+ 
+- RED: pin 22
+- GREEN: pin 21
+- BLUE: pin 20
 
 ![common cathode led](https://github.com/mjtroniks/Mojobot/assets/91319956/b2e0762e-d196-4860-862c-009f3b93c82d)
+
 ## Components:
 - Common cathode RGB diffused LED
-- Raspberry Pico/ Pico W
-- 330 Ohm resistor (Through hole) 
+- Arduino Nano 33 BLE
+- 330 Ohm resistors (x3)
 
 ## Instructions:
 
 1. **Establishing Power Connections:**
-
-    The Raspberry pico will be powered by the USB port.
+    - The Arduino Nano 33 BLE will be powered by the USB port.
 
 2. **Connecting the RGB LED:**
 
-![flat side rgb](https://github.com/mjtroniks/Mojobot/assets/91319956/0915762a-d910-4218-9526-aa3d16622fc1)
+   1. Connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Arduino Nano 33 BLE ground to the breadboard ground. All ground connections are represented by a black wire which is a standard in electronics.
+   2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg, which is the one next to the flat side of the LED, to a 330 Ohm resistor and the other side of the resistor to pin 22. Repeat the connections using the above diagram describing the LED legs.
 
-   1. Connect the longest leg (common cathode) of the LED to ground on the breadboard. Connect the Raspberry pico ground to the breadboard ground. All ground connections are represented by a black wire which is a standard in electronics.
+![lab1_bb](https://github.com/user-attachments/assets/f593632f-3480-4042-ab29-455d0a585011)
 
-   2. Take your RGB LED and place it on the breadboard. Each leg of the LED represents a color (red, green, blue), and one common leg. Connect the red leg which is the one next to the flat side of the LED to a 330 Ohm resistor and the other side of the resistor to pin 7. Repeat the connections using the above diagram describing the LED legs.
-
-   
-![Single led_bb](https://github.com/mjtroniks/Mojobot/assets/91319956/686b899c-ca14-482c-9779-722ea30011c5)
-
-![Raspberry-Pi-PICO-Pinout-Diagram](https://github.com/mjtroniks/Mojobot/assets/91319956/ad953f26-816c-4566-9ecb-24fcaf4e861e)
-
+![arduino-nano-33-ble-pinout](https://github.com/user-attachments/assets/a647be27-9898-4bd4-9e48-c27cd9ebf5da)
 
 3. **Testing the Circuit:**
+    1. Once all connections are made, plug in your Arduino Nano 33 BLE via the USB cable and copy the following MicroPython code to the Arduino Lab IDE for MicroPython. This code will cycle through red, green, and blue colors.
+    2. Upload the code to your board by clicking on "Connect" and then "Upload."
 
-    1. Once all connections are made, plug in your Pico via the USB cable and copy the following code to the main file. This is the same code from the blink example. We are going to modify it by changing the "LED" parameter to the pin number for the RED LED.
+### Testing on Mojobot Pico
 
-    2. Upload the code below by clicking on the top Menu RUN and select run flash. 
-    3. After testing the RED LED blinking we can test the Green and Blue LED :)
+We will control the Left LED with the pin descriptions as shown in the diagram below. Connections internally are the same as described in the breadboard circuit above. 
 
-### Line of code to blink the onboard LED modify in the example code below:
+We just need to upload the code to the robot; no connections are necessary.
+
+![front](https://github.com/user-attachments/assets/174cf239-2c81-4dd0-9611-aeaaafeb039e)
+
 ```python
-led = machine.Pin("LED", machine.Pin.OUT) 
-```
-### Line of code to blink the RIGHT LED:
-```python
-led = machine.Pin(22, machine.Pin.OUT) 
-```
-```python
-"""
-*****************************
-* Developer: MJtronics
-* Date: 2024-01-15
-*****************************
-
-Description:
-This code controls an LED using the machine module on a microcontroller.
-The LED is intended to blink on and off repeatedly, with each state lasting
-for 0.5 seconds, creating a visible blinking effect.
-
-Expected Results:
-- The LED should turn on for 0.5 seconds.
-- Then, the LED should turn off for 0.5 seconds.
-- This on-off cycle should repeat indefinitely.
-
-"""
-
 import machine
-from time import *
+import time
 
-# Define the LED pin
-led = machine.Pin(22, machine.Pin.OUT)
+# Define RGB LED pins
+red = machine.Pin(22, machine.Pin.OUT)
+green = machine.Pin(21, machine.Pin.OUT)
+blue = machine.Pin(20, machine.Pin.OUT)
 
-# Main loop to toggle the LED
+def set_color(r, g, b):
+    red.value(r)
+    green.value(g)
+    blue.value(b)
+
 while True:
-    # Turn on the LED
-    led.on()
-
-    # Pause for 0.5 seconds
-    sleep(0.5)
-
-    # Turn off the LED
-    led.off()
-
-    # Pause for 0.5 seconds
-    sleep(0.5)
-
-``` 
- 
-    
-
-## Troubleshooting Tips:
-
-Always ensure the circuit is complete, allowing electricity to flow from the positive terminal to the negative (ground). Visualize the flow of electricity from the positive terminal (Pin 5 of the Pico) through each wire and component to ensure it has a path to ground.
-
-Regularly verify that the circuit is closed, as an open circuit obstructs the flow of electricity, rendering the circuit non-functional.
-
-
-
-### Additional Resources:
-
-For further insights into breadboard functionality and circuit construction, you may find this resource helpful: [Exploring Breadboard Basics](https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all)
+    set_color(1, 0, 0)  # Red
+    time.sleep(1)
+    set_color(0, 1, 0)  # Green
+    time.sleep(1)
+    set_color(0, 0, 1)  # Blue
+    time.sleep(1)
